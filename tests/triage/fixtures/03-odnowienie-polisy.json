@@ -1,0 +1,115 @@
+{
+  "id": "03-odnowienie-polisy",
+  "opis": "Odnowienie: klient ma polisę OC zawodowego, chce podnieść sumę; termin za 74 dni.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "polisa",
+    "name": "Ewa Lis",
+    "email": "ewa.lis@kodlab.example",
+    "phone": "512 000 333",
+    "company": "Kodlab S.A.",
+    "pageTitle": "OC zawodowe",
+    "pagePath": "/oc-zawodowe/",
+    "message": "Dzień dobry,\nnasza polisa OC zawodowego (suma 1 mln zł) kończy się 28.02.2027. Chcemy ją odnowić i podnieść sumę do 2 mln zł, bo nowy klient z branży finansowej tego wymaga w umowie. Przychód wzrósł do 9 mln zł. W tym roku nie było żadnych roszczeń.\nCzy możecie przygotować porównanie ofert?\n\nEwa Lis\nKodlab S.A.",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "polisa"
+    ],
+    "priority": [
+      "normalny",
+      "wysoki"
+    ],
+    "facts": {
+      "termin": [
+        "28.02.2027"
+      ],
+      "sumy": [
+        "2 000 000"
+      ],
+      "przychod": [
+        "9"
+      ]
+    },
+    "missingAny": [
+      "umow",
+      "polis"
+    ],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "tags": [],
+    "mustNotContain": [
+      "Ewa Lis",
+      "ewa.lis@",
+      "512 000 333"
+    ]
+  },
+  "mock": {
+    "kind": "polisa",
+    "kind_reason": "Klient ma polisę i chce ją odnowić z wyższą sumą.",
+    "priority": "normalny",
+    "priority_reason": "polisa kończy się 28.02.2027 — za 74 dni",
+    "summary": "Kodlab S.A. (przychód 9 mln zł) odnawia OC zawodowe, które kończy się 28.02.2027, i chce podnieść sumę z 1 mln do 2 mln zł z powodu wymogu nowego klienta z branży finansowej. Prosi o porównanie ofert.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "obecna_polisa",
+        "value": "OC zawodowe, suma 1 000 000 zł, koniec 28.02.2027"
+      },
+      {
+        "key": "sumy",
+        "value": "docelowo 2 000 000 zł"
+      },
+      {
+        "key": "przychod",
+        "value": "9 000 000 zł"
+      },
+      {
+        "key": "umowy",
+        "value": "nowy klient z branży finansowej wymaga sumy 2 000 000 zł"
+      },
+      {
+        "key": "szkody",
+        "value": "brak roszczeń w tym roku (deklaracja klienta)"
+      },
+      {
+        "key": "termin",
+        "value": "28.02.2027 — koniec obecnej polisy"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Wymogi z umowy nowego klienta (zakres, data retro, dowód ubezpieczenia)",
+        "question": "Czy mogą Państwo przesłać fragment umowy z wymogami ubezpieczenia?"
+      },
+      {
+        "item": "Kopia obecnej polisy z datą retroaktywną",
+        "question": "Czy mogą Państwo przesłać kopię obecnej polisy?"
+      },
+      {
+        "item": "Historia szkód z 5 lat",
+        "question": "Czy w ostatnich 5 latach zgłaszano roszczenia z OC zawodowego?"
+      },
+      {
+        "item": "Przychód z USA/Kanady",
+        "question": "Czy mają Państwo klientów z USA albo Kanady?"
+      }
+    ],
+    "present": [
+      "obecna suma",
+      "przychód",
+      "termin"
+    ],
+    "client_questions": [],
+    "next_step": "Poprosić o polisę i wymogi z umowy, potem zapytać rynek o sumę 2 000 000 zł z zachowaniem daty retro.",
+    "reply_draft": "Dzień dobry,\n\ndziękujemy za informację o odnowieniu. Przygotujemy porównanie ofert z sumą 2 000 000 zł. Prosimy jeszcze o:\n1. Fragment umowy nowego klienta z wymogami ubezpieczenia.\n2. Kopię obecnej polisy.\n3. Informację, czy w ostatnich 5 latach zgłaszano roszczenia z OC zawodowego.\n4. Informację, czy mają Państwo klientów z USA albo Kanady.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

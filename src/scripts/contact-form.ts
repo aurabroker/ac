@@ -5,6 +5,7 @@
 // Po udanej wysyłce: zdarzenie GA4 generate_lead (wysyłane tylko przy zgodzie — src/scripts/analytics.ts).
 // Ochrona przed spamem: Cloudflare Turnstile (src/lib/turnstile.ts) — widżet renderowany w [data-turnstile] przy
 // pierwszym fokusie; token (cf-turnstile-response) sprawdza /api/kontakt. Token jest jednorazowy: reset po każdej próbie.
+// „Czego dotyczy?” (radio `kind`) jedzie z resztą pól (FormData); /api/kontakt sprawdza wartość z listą functions/_lib/kinds.js.
 
 import { track } from './analytics.ts';
 import { TURNSTILE_ACTION, TURNSTILE_SCRIPT, TURNSTILE_SITEKEY } from '../lib/turnstile.ts';
@@ -76,6 +77,7 @@ function validate(form: HTMLFormElement): Errors {
   if (!/^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[a-z]{2,}$/i.test(v('email'))) errors.email = 'Podaj poprawny adres e-mail.';
   if (v('message').length < 10) errors.message = 'Opisz krótko, w czym możemy pomóc (min. 10 znaków).';
   if (!(form.elements.namedItem('consent') as HTMLInputElement | null)?.checked) errors.consent = 'Zaznacz prośbę o kontakt.';
+  if (form.querySelector('input[name="kind"]') && !form.querySelector('input[name="kind"]:checked')) errors.kind = 'Wybierz, czego dotyczy wiadomość.';
   return errors;
 }
 

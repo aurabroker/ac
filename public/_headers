@@ -1,7 +1,10 @@
 # Nagłówki Cloudflare Pages (limit: 100 reguł; build dopisuje reguły canonical dla .md).
-# CSP: źródła Google (googletagmanager.com, *.google-analytics.com, *.analytics.google.com) tylko dla GA4,
-# który ładuje się wyłącznie po zgodzie (src/lib/analytics.ts). Bez zgody przeglądarka się z nimi nie łączy.
+# CSP: źródła Google tylko dla GA4, który ładuje się wyłącznie po zgodzie (src/lib/analytics.ts); bez zgody przeglądarka
+# się z nimi nie łączy. www.googletagmanager.com: gtag.js (script-src) i jego pingi (img-src, connect-src);
+# *.google-analytics.com / *.analytics.google.com: trafienia GA4 (connect-src, img-src — zapas Google dla starszych przeglądarek).
+# Bez google.com/doubleclick.net: Google Signals i reklamy są wyłączone (GA4_CONFIG).
 # challenges.cloudflare.com (script-src, frame-src): Cloudflare Turnstile w formularzu kontaktowym (src/lib/turnstile.ts).
+# Dokładną listę dyrektyw i źródeł pilnuje scripts/validate-csp.mjs (EXPECTED_CSP) — zmiana tutaj = zmiana tam.
 # Uwaga: nagłówki z tego pliku NIE dotyczą odpowiedzi Pages Function (/api/kontakt ustawia własne).
 
 /*

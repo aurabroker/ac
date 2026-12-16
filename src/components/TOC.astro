@@ -239,7 +239,8 @@ const items = [
   .toc-fab {
     position: fixed;
     right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
+    /* nad banerem zgody, gdy jest widoczny (--consent-space: ConsentBanner.astro, src/scripts/consent.ts) */
+    bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--consent-space, 0px));
     z-index: 40;
     display: inline-flex;
     align-items: center;

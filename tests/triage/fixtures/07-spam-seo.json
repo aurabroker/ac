@@ -1,0 +1,55 @@
+{
+  "id": "07-spam-seo",
+  "opis": "Oferta SEO / link building — spam, bez szkicu.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "inne",
+    "name": "Mark Sullivan",
+    "email": "mark@seo-growth.example",
+    "phone": "",
+    "company": "SEO Growth Agency",
+    "pageTitle": "Kontakt",
+    "pagePath": "/kontakt/",
+    "message": "Hi, I checked your website auraconsulting.pl and found 37 SEO errors. We can get you to the first page of Google in 30 days with our guaranteed link building packages starting at $99. Reply YES to get a free audit!",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "spam"
+    ],
+    "priority": [
+      "niski"
+    ],
+    "facts": {},
+    "missingAny": [],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "",
+    "tags": [],
+    "mustNotContain": [
+      "Sullivan",
+      "mark@seo-growth"
+    ],
+    "draftEmpty": true
+  },
+  "mock": {
+    "kind": "spam",
+    "kind_reason": "Oferta usług SEO bez związku z ubezpieczeniem.",
+    "priority": "niski",
+    "priority_reason": "spam",
+    "summary": "Agencja SEO oferuje pozycjonowanie i link building za opłatą; brak związku z ubezpieczeniem.",
+    "language": "en",
+    "facts": [],
+    "missing": [],
+    "present": [],
+    "client_questions": [],
+    "next_step": "Zignorować albo oznaczyć jako spam.",
+    "reply_draft": "",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

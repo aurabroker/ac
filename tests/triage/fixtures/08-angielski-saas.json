@@ -1,0 +1,118 @@
+{
+  "id": "08-angielski-saas",
+  "opis": "Wiadomość po angielsku: SaaS z klientami w UK i UE — notatka po polsku, szkic po angielsku.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "oferta",
+    "name": "James Carter",
+    "email": "james@cloudledger.example",
+    "phone": "+44 20 7946 0000",
+    "company": "CloudLedger Sp. z o.o.",
+    "pageTitle": "OC zawodowe i ubezpieczenie cyber dla firm IT",
+    "pagePath": "/oc-cyber-dla-it/",
+    "message": "Hello,\nwe are a SaaS company registered in Poland (accounting software for small businesses, 25 employees, ARR about EUR 3m). Most customers are in the UK, Germany and the Netherlands. We need Tech E&O with a limit of EUR 2m and cyber cover. One enterprise customer asks for a certificate of insurance by 15 January.\nCould you send us a quote?\n\nBest regards,\nJames Carter\nCFO",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "oferta"
+    ],
+    "priority": [
+      "wysoki",
+      "pilny"
+    ],
+    "facts": {
+      "sumy": [
+        "2"
+      ],
+      "terytorium": [
+        "UK"
+      ]
+    },
+    "missingAny": [
+      "USA",
+      "przychod",
+      "przychód"
+    ],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "en",
+    "tags": [],
+    "mustNotContain": [
+      "Carter",
+      "james@",
+      "7946"
+    ]
+  },
+  "mock": {
+    "kind": "oferta",
+    "kind_reason": "Prośba o ofertę Tech E&O i cyber.",
+    "priority": "wysoki",
+    "priority_reason": "certyfikat ubezpieczenia potrzebny do 15.01.2027 — za 30 dni",
+    "summary": "Polska spółka SaaS (oprogramowanie księgowe, 25 osób, ARR ok. 3 mln EUR) z klientami głównie w UK, Niemczech i Holandii chce Tech E&O z limitem 2 mln EUR i cyber. Klient korporacyjny wymaga certyfikatu do 15.01.2027.",
+    "language": "en",
+    "facts": [
+      {
+        "key": "produkty",
+        "value": "Tech E&O · cyber"
+      },
+      {
+        "key": "sumy",
+        "value": "Tech E&O 2 000 000 EUR"
+      },
+      {
+        "key": "przychod",
+        "value": "ARR ok. 3 000 000 EUR"
+      },
+      {
+        "key": "terytorium",
+        "value": "UK, Niemcy, Holandia"
+      },
+      {
+        "key": "dzialalnosc",
+        "value": "SaaS — oprogramowanie księgowe dla małych firm, 25 osób"
+      },
+      {
+        "key": "termin",
+        "value": "certyfikat dla klienta do 15.01.2027"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Przychód i klienci z USA/Kanady",
+        "question": "Do you have any customers or revenue in the USA or Canada?"
+      },
+      {
+        "item": "Podział przychodu wg krajów",
+        "question": "Could you split your revenue by country?"
+      },
+      {
+        "item": "Dane osobowe: rodzaj i liczba rekordów",
+        "question": "What personal data do you process and for roughly how many people?"
+      },
+      {
+        "item": "Zabezpieczenia: MFA, kopie zapasowe, testy penetracyjne",
+        "question": "Do you use MFA, offline backups and regular penetration tests?"
+      },
+      {
+        "item": "Historia szkód z 5 lat",
+        "question": "Have you had any claims or incidents in the last 5 years?"
+      }
+    ],
+    "present": [
+      "sumy",
+      "przychód",
+      "terytorium",
+      "termin"
+    ],
+    "client_questions": [],
+    "next_step": "Wysłać pytania po angielsku i przygotować wniosek Tech E&O + cyber z terminem certyfikatu 15.01.2027.",
+    "reply_draft": "Hello,\n\nthank you for your enquiry about Tech E&O and cyber insurance. To prepare the application, we need a few more details:\n1. Do you have any customers or revenue in the USA or Canada?\n2. Could you split your revenue by country?\n3. What personal data do you process and for roughly how many people?\n4. Do you use MFA, offline backups and regular penetration tests?\n5. Have you had any claims or incidents in the last 5 years?\n\nWe have noted the 15 January deadline for the certificate.\n\nKind regards",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

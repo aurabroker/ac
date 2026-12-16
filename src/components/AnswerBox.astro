@@ -52,6 +52,7 @@ const { summary, points = [], heading = 'W skrócie' } = Astro.props;
     font-size: var(--fs-lead);
     line-height: 1.55;
     color: var(--ink);
+    overflow-wrap: anywhere; /* długie adresy (np. e-mail w polityce prywatności) nie poszerzają strony przy 320 px */
   }
   .answer__points {
     margin: var(--s-2) 0 0;
@@ -62,6 +63,7 @@ const { summary, points = [], heading = 'W skrócie' } = Astro.props;
     position: relative;
     padding-left: var(--s-3);
     color: var(--ink-2);
+    overflow-wrap: anywhere;
   }
   .answer__points li + li {
     margin-top: var(--s-1);

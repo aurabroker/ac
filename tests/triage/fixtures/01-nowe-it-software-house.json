@@ -1,0 +1,138 @@
+{
+  "id": "01-nowe-it-software-house",
+  "opis": "Nowe zapytanie: software house, OC zawodowe IT + cyber + OC działalności; „szkody: brak” to historia szkodowa, nie szkoda.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "oferta",
+    "name": "Tomasz Wrona",
+    "email": "t.wrona@novatek-soft.example",
+    "phone": "600 123 456",
+    "company": "novatek software sp z o o",
+    "pageTitle": "OC zawodowe i ubezpieczenie cyber dla firm IT",
+    "pagePath": "/oc-cyber-dla-it/",
+    "message": "Dzień dobry,\nprowadzimy software house (12 osób, przychód ok. 2 mln PLN rocznie, klienci w Polsce i Niemczech). Prosimy o ofertę:\n- OC zawodowe IT — suma 500 tys. lub 1 mln PLN\n- cyber — 250 tys. lub 500 tys. PLN\n- OC ogólne (działalności) — 200 tys. PLN\nUdział własny 2 500–5 000 PLN. Zależy nam na ochronie wstecznej (retro) od 2021 r.\n\nSzkody i roszczenia w ostatnich latach: brak.\nUmowa ramowa z głównym klientem ogranicza naszą odpowiedzialność do wynagrodzenia z 12 miesięcy — mogę przesłać.\nObecna polisa kończy się 31.01.2027.\n\nPozdrawiam\nTomasz Wrona",
+    "config": "Konfiguracja programu z auraconsulting.pl (wynik orientacyjny)\n\nPROFIL FIRMY\n- Działalność: Software house\n- Klienci: Polska i UE\n- Dane osobowe lub dane klientów: Tak\n\nELEMENTY PROGRAMU\n1. OC zawodowe (Technology Errors & Omissions, Tech E&O) — Rdzeń programu\n2. Ubezpieczenie cyber — Rdzeń programu\n3. OC działalności — Zalecany"
+  },
+  "expect": {
+    "kind": [
+      "oferta"
+    ],
+    "priority": [
+      "wysoki",
+      "pilny"
+    ],
+    "facts": {
+      "przychod": [
+        "2"
+      ],
+      "termin": [
+        "31.01.2027"
+      ],
+      "retro": [
+        "2021"
+      ]
+    },
+    "missingAny": [
+      "polis"
+    ],
+    "flags": {
+      "usa_canada": false,
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "tags": [],
+    "mustNotContain": [
+      "Wrona",
+      "t.wrona@",
+      "600 123 456"
+    ]
+  },
+  "mock": {
+    "kind": "oferta",
+    "kind_reason": "„Szkody i roszczenia: brak” to historia szkodowa w zapytaniu o ofertę, nie zgłoszenie szkody.",
+    "priority": "wysoki",
+    "priority_reason": "obecna polisa kończy się 31.01.2027 — za 46 dni; 3 produkty w jednym programie",
+    "summary": "Software house (12 osób, ok. 2 mln zł przychodu, klienci w Polsce i Niemczech) chce jednego programu: OC zawodowe IT, cyber i OC działalności, z ochroną wsteczną od 2021 r. Bez szkód. Obecna polisa kończy się 31.01.2027.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "produkty",
+        "value": "OC zawodowe IT (Tech E&O) · cyber · OC działalności"
+      },
+      {
+        "key": "sumy",
+        "value": "OC zawodowe 500 000 zł lub 1 000 000 zł · cyber 250 000 zł lub 500 000 zł · OC działalności 200 000 zł"
+      },
+      {
+        "key": "przychod",
+        "value": "ok. 2 000 000 zł rocznie"
+      },
+      {
+        "key": "klienci",
+        "value": "Polska, Niemcy"
+      },
+      {
+        "key": "szkody",
+        "value": "brak (deklaracja klienta)"
+      },
+      {
+        "key": "retro",
+        "value": "od 2021 r. — wymaga ciągłości obecnej polisy"
+      },
+      {
+        "key": "udzial_wlasny",
+        "value": "2 500–5 000 zł"
+      },
+      {
+        "key": "termin",
+        "value": "31.01.2027 — koniec obecnej polisy"
+      },
+      {
+        "key": "umowy",
+        "value": "umowa ramowa, limit odpowiedzialności = wynagrodzenie z 12 miesięcy; klient może ją przesłać"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Kopia obecnej polisy: ubezpieczyciel, sumy, data retroaktywna",
+        "question": "Czy mogą Państwo przesłać kopię obecnej polisy (z datą retroaktywną)?"
+      },
+      {
+        "item": "Podział przychodu wg krajów i rodzajów usług",
+        "question": "Jaka część przychodu pochodzi od klientów z Niemiec i z jakich usług?"
+      },
+      {
+        "item": "Przychód i klienci z USA/Kanady",
+        "question": "Czy mają Państwo klientów lub przychód z USA albo Kanady?"
+      },
+      {
+        "item": "Największy klient: udział w przychodzie",
+        "question": "Jaki udział w przychodzie ma największy klient?"
+      },
+      {
+        "item": "Umowa ramowa z głównym klientem",
+        "question": "Czy mogą Państwo przesłać umowę ramową, o której Państwo wspominali?"
+      },
+      {
+        "item": "Cyber: MFA, EDR, kopie zapasowe offline, szkolenia",
+        "question": "Czy stosują Państwo MFA, EDR i kopie zapasowe offline?"
+      }
+    ],
+    "present": [
+      "sumy",
+      "przychód",
+      "terytorium",
+      "szkody",
+      "retro",
+      "udział własny"
+    ],
+    "client_questions": [],
+    "next_step": "Poprosić o polisę i umowę ramową, potem wniosek Tech E&O + cyber; OC działalności w tym samym programie.",
+    "reply_draft": "Dzień dobry,\n\ndziękujemy za zapytanie o program OC zawodowego IT, cyber i OC działalności. Żeby przygotować wniosek do ubezpieczycieli, potrzebujemy jeszcze kilku informacji:\n1. Czy mogą Państwo przesłać kopię obecnej polisy (z datą retroaktywną)?\n2. Jaka część przychodu pochodzi od klientów z Niemiec i z jakich usług?\n3. Czy mają Państwo klientów lub przychód z USA albo Kanady?\n4. Jaki udział w przychodzie ma największy klient?\n5. Czy mogą Państwo przesłać umowę ramową, o której Państwo wspominali?\n6. Czy stosują Państwo MFA, EDR i kopie zapasowe offline?\n\nPo otrzymaniu odpowiedzi przygotujemy wniosek i wrócimy z propozycją programu przed końcem obecnej polisy.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

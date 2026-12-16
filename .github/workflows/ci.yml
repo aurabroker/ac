@@ -43,6 +43,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Funkcje formularza (/api/kontakt, etap 1 AI) — testy bez sieci
+        run: npm run test:kontakt && npm run test:triage
       - name: astro check (TypeScript, schematy treści)
         run: npm run check
       - name: Build (produkcja — bez szkiców)

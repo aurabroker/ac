@@ -1,53 +1,37 @@
 // Cloudflare Pages Function: POST /api/kontakt — formularz kontaktowy → e-mail przez Resend.
 // Sekrety i ustawienia (Cloudflare Pages → aura-web → Settings → Variables): RESEND_API_KEY (secret),
-// CONTACT_TO, CONTACT_FROM, CONTACT_ENV ("preview" dodaje [PODGLĄD] do tematu).
-// Temat zaczyna się znacznikiem serwisu, potem tytuł podstrony, z której wysłano formularz:
-// „[AI_AURA] [<tytuł strony>] Zapytanie od <imię>” — wiadomości z formularza łatwo odfiltrować w skrzynce.
-// Zapytania o cyber mają „[CYBER_AURA]” zamiast „[AI_AURA]”: formularz ze strony działu cyber (pole `topic`
-// ustawiane w buildzie, zapasowo ścieżka strony) albo wiadomość ze słowami o cyberryzyku (CYBER_WORDS).
-// Podsumowanie z konfiguratora nie decyduje — wymienia cały zalecany program (OC, cyber, AI).
-// Reklamacje i szkody mają w temacie dodatkowy znacznik („[REKLAMACJA] ”, „[SZKODA] ”) — 30-dniowy termin
-// odpowiedzi na reklamację (ustawa o rozpatrywaniu reklamacji, art. 6) widać od razu w skrzynce.
+// CONTACT_TO, CONTACT_FROM, CONTACT_ENV ("preview" dodaje [PODGLĄD] do tematu), TURNSTILE_SECRET_KEY (secret).
+//
+// Temat (od 16.12.2026): „[AI_AURA|CYBER_AURA] [PODGLĄD] [SZKODA] [REKLAMACJA] <Firma (imię) albo imię> · <tytuł strony>”.
+// Pierwszy znacznik zawsze [AI_AURA] albo [CYBER_AURA] (filtry w skrzynce właściciela). [CYBER_AURA]: formularz ze strony
+// działu cyber (pole `topic` ustawiane w buildzie, zapasowo ścieżka strony) albo wiadomość ze słowami o cyberryzyku
+// (functions/_lib/classify.js — reguła bez zmian). Podsumowanie z konfiguratora nie decyduje — wymienia cały program.
+// [SZKODA] / [REKLAMACJA] pochodzą z pola „Czego dotyczy?” (`kind`, lista dozwolonych wartości: functions/_lib/kinds.js);
+// reguły tekstowe (zdarzenie albo intencja, z pominięciem warunków, przeczeń i historii szkodowej) dopisują tylko
+// [SZKODA?] / [REKLAMACJA?], gdy treść przeczy wyborowi albo pola brak (stara wersja strony). Reklamacja: w e-mailu termin
+// odpowiedzi — 30 dni od wpływu (ustawa o rozpatrywaniu reklamacji, art. 6).
+// Treść e-maila: functions/_lib/mail.js (HTML z tabel + tekst, czas warszawski, przycisk „Odpowiedz” z czystym tematem).
+// Reply-To = adres klienta; tag Resend zrodlo=formularz (czyta go functions/api/resend-webhook.js — alert o odbiciu).
 // Bez JS: odpowiedź 303 na stronę formularza z kotwicą #formularz-wyslano albo #formularz-blad (komunikat w HTML, CSS :target).
 // Ochrona przed spamem: pole-pułapka, minimalny czas wypełnienia, sprawdzenie Origin, limit 1 wysyłki / 20 s / IP
 // oraz Cloudflare Turnstile (od 9.11.2026): gdy ustawiony jest TURNSTILE_SECRET_KEY, wysyłka bez ważnego tokenu
 // `cf-turnstile-response` (action „kontakt”, hostname serwisu) jest odrzucana — także bez JS (komunikat w <noscript>).
+// Etap 1 „AI w skrzynce” (functions/_lib/triage.js, docs/etap1-ai-triage.md) — DOMYŚLNIE WYŁĄCZONY: tylko przy
+// TRIAGE_ENABLED=1 i sekrecie ANTHROPIC_API_KEY, po udanej wysyłce i odpowiedzi dla klienta, w context.waitUntil
+// powstaje drugi e-mail z analizą AI w tym samym wątku. Bez tych zmiennych funkcja działa dokładnie jak w etapie 0.
+// Testy: scripts/test-kontakt.mjs (npm run test:kontakt), scripts/test-triage.mjs (npm run test:triage).
+
+import { clean, oneLine } from '../_lib/text.js';
+import { kindOption } from '../_lib/kinds.js';
+import { classify } from '../_lib/classify.js';
+import { buildMail } from '../_lib/mail.js';
+import { scheduleTriage } from '../_lib/triage.js';
 
 const ALLOWED_HOSTS = [/^(www\.)?auraconsulting\.pl$/, /(^|\.)aura-web-2s1\.pages\.dev$/, /^localhost(:\d+)?$/, /^127\.0\.0\.1(:\d+)?$/];
 const EMAIL_RE = /^[^\s@<>()[\],;:"]+@[^\s@<>()[\],;:"]+\.[a-z]{2,}$/i;
 const RATE_SECONDS = 20;
 const TURNSTILE_ACTION = 'kontakt'; // jak w src/lib/turnstile.ts
 const TURNSTILE_VERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-const TAG_SITE = '[AI_AURA]'; // znacznik każdej wiadomości z formularzy serwisu
-const TAG_CYBER = '[CYBER_AURA]'; // zamiast TAG_SITE, gdy zapytanie dotyczy cyber
-const CYBER_PAGE = /^\/ubezpieczenie-cyber\//;
-// słowa o cyberryzyku (bez ogólnych: „incydent” tylko z dopowiedzeniem — „incydent medyczny” to nie cyber)
-const CYBER_WORDS = new RegExp(
-  [
-    'cyber',
-    'ransomware',
-    'phishing',
-    'malware',
-    'ddos',
-    'haker',
-    'zaszyfrow',
-    'socjotechni',
-    '\\brodo\\b',
-    'wyciek\\p{L}*\\s+(?:\\p{L}+\\s+)?(?:danych|informacji)',
-    'dane\\s+(?:\\p{L}+\\s+)?wyciek',
-    'naruszeni\\p{L}*\\s+(?:ochrony\\s+)?danych',
-    'incydent\\p{L}*\\s+(?:bezpieczeństwa|informatyczn|teleinformatyczn|it\\b)',
-    'kradzie\\p{L}*\\s+(?:danych|kluczy|haseł|tożsamości)',
-    'włama\\p{L}*\\s+(?:do|na)\\s+(?:system|sieć|sieci|serwer|skrzynk|kont|poczt|aplikacj)',
-    'atak\\p{L}*\\s+na\\s+(?:system|serwer|sieć|sieci|stronę|skrzynk|poczt)',
-    'przej(?:ęci\\p{L}*|ął|ęli|ęła|ęto)\\s+(?:\\p{L}+\\s+)?kont(?:a|o|em|om|ach)?(?![\\p{L}])',
-  ].join('|'),
-  'iu',
-);
-
-const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max);
-const oneLine = (v, max) => clean(v, max).replace(/[\r\n]+/g, ' ');
-const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 function hostAllowed(value) {
   if (!value) return false;
@@ -56,6 +40,16 @@ function hostAllowed(value) {
     return ALLOWED_HOSTS.some((re) => re.test(host));
   } catch {
     return false;
+  }
+}
+
+/** Adres strony do linku w e-mailu — tylko http(s) z dozwolonego hosta (pole pageUrl przychodzi od klienta). */
+function safePageUrl(value) {
+  try {
+    const u = new URL(value);
+    return /^https?:$/.test(u.protocol) && ALLOWED_HOSTS.some((re) => re.test(u.host)) ? u.href : '';
+  } catch {
+    return '';
   }
 }
 
@@ -98,7 +92,8 @@ function reply(wantsJson, status, payload, backTo) {
   return new Response(null, { status: 303, headers: { location: url.pathname + url.hash, 'cache-control': 'no-store' } });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const origin = request.headers.get('origin');
   const referer = request.headers.get('referer');
   if (!hostAllowed(origin) && !hostAllowed(referer)) {
@@ -112,6 +107,7 @@ export async function onRequestPost({ request, env }) {
     return new Response('Bad Request', { status: 400 });
   }
   const { data, wantsJson } = parsed;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return new Response('Bad Request', { status: 400 });
   const pagePath = (() => {
     try {
       return new URL(clean(data.pageUrl, 300) || referer || '/kontakt/').pathname;
@@ -135,12 +131,16 @@ export async function onRequestPost({ request, env }) {
   const pageTitle = oneLine(data.pageTitle, 120) || 'Kontakt';
   const pageUrl = oneLine(data.pageUrl, 300);
   const consent = ['on', 'true', '1', 'yes', true].includes(data.consent);
+  // „Czego dotyczy?”: brak pola = starsza wersja strony (przyjmujemy, temat ze znacznikami „?”); spoza listy = błąd
+  const kindRaw = oneLine(data.kind, 40);
+  const kind = kindOption(kindRaw)?.value ?? null;
 
   const errors = {};
   if (name.length < 2) errors.name = 'Podaj imię i nazwisko.';
   if (!EMAIL_RE.test(email)) errors.email = 'Podaj poprawny adres e-mail.';
   if (message.length < 10) errors.message = 'Opisz krótko, w czym możemy pomóc (min. 10 znaków).';
   if (!consent) errors.consent = 'Zaznacz prośbę o kontakt.';
+  if (kindRaw && !kind) errors.kind = 'Wybierz, czego dotyczy wiadomość.';
   if (Object.keys(errors).length) return reply(wantsJson, 422, { ok: false, errors }, pagePath);
 
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
@@ -166,48 +166,40 @@ export async function onRequestPost({ request, env }) {
     return reply(wantsJson, 503, { ok: false, errors: { form: 'Formularz jest chwilowo niedostępny. Zadzwoń: +48 500 502 702 (pn–pt, 9:00–17:00).' } }, pagePath);
   }
 
-  const cyber = clean(data.topic, 20) === 'cyber' || CYBER_PAGE.test(pagePath) || CYBER_WORDS.test(message);
-  const prefix = `${cyber ? TAG_CYBER : TAG_SITE} ${env.CONTACT_ENV === 'preview' ? '[PODGLĄD] ' : ''}`;
-  const topic = `${pagePath} ${message}`;
-  const tags = `${/reklamac/i.test(topic) ? '[REKLAMACJA] ' : ''}${/(^|[^\p{L}])szkod/iu.test(message) ? '[SZKODA] ' : ''}`;
-  const subject = `${prefix}${tags}[${pageTitle}] Zapytanie od ${name}`.slice(0, 200);
-  const sentAt = new Date().toISOString();
-  const rows = [
-    ['Strona', `${pageTitle}${pageUrl ? ` — ${pageUrl}` : ''}`],
-    ['Imię i nazwisko', name],
-    ['E-mail', email],
-    ['Telefon', phone || '—'],
-    ['Firma', company || '—'],
-  ];
-  const text = [
-    ...rows.map(([k, v]) => `${k}: ${v}`),
-    '',
-    'Wiadomość:',
+  const now = new Date();
+  const c = classify({ kind, topic: clean(data.topic, 20), pagePath, message, now });
+  const mail = buildMail({
+    sentAt: now,
+    kind,
+    cyber: c.cyber,
+    tags: c.tags,
+    claim: c.claim,
+    complaint: c.complaint,
+    preview: env.CONTACT_ENV === 'preview',
+    pageTitle,
+    pageUrl: safePageUrl(pageUrl),
+    name,
+    email,
+    phone,
+    company,
     message,
-    ...(config ? ['', 'Konfiguracja programu (z konfiguratora na stronie):', config] : []),
-    '',
-    `Prośba o kontakt w sprawie zapytania: tak · ${sentAt}`,
-  ].join('\n');
-  const html = `<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#1a1a1a">
-<table cellpadding="4" style="border-collapse:collapse">${rows
-    .map(([k, v]) => `<tr><td style="color:#666;padding-right:12px">${esc(k)}</td><td>${esc(v)}</td></tr>`)
-    .join('')}</table>
-<p style="margin-top:16px"><strong>Wiadomość</strong></p><p style="white-space:pre-wrap">${esc(message)}</p>${
-    config ? `<p style="margin-top:16px"><strong>Konfiguracja programu</strong></p><p style="white-space:pre-wrap">${esc(config)}</p>` : ''
-  }<p style="color:#888;font-size:12px;margin-top:16px">Prośba o kontakt w sprawie zapytania: tak · ${sentAt}</p></div>`;
+    config,
+  });
 
+  const from = env.CONTACT_FROM || 'Aura Consulting — formularz <formularz@auraconsulting.pl>';
+  const to = env.CONTACT_TO || 'cyber@auraconsulting.pl';
   let res;
   try {
     res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
       body: JSON.stringify({
-        from: env.CONTACT_FROM || 'Aura Consulting — formularz <formularz@auraconsulting.pl>',
-        to: [env.CONTACT_TO || 'cyber@auraconsulting.pl'],
+        from,
+        to: [to],
         reply_to: email,
-        subject,
-        text,
-        html,
+        subject: mail.subject,
+        text: mail.text,
+        html: mail.html,
         tags: [{ name: 'zrodlo', value: 'formularz' }],
       }),
     });
@@ -219,6 +211,14 @@ export async function onRequestPost({ request, env }) {
   }
 
   await cache.put(rateKey, new Response('1', { headers: { 'cache-control': `max-age=${RATE_SECONDS}` } }));
+  // etap 1 (domyślnie wyłączony): analiza AI w tle — klient dostaje odpowiedź od razu, drugi e-mail przychodzi później
+  scheduleTriage(context, {
+    resendResponse: res,
+    from,
+    to,
+    firstSubject: mail.subject,
+    f: { sentAt: now, kind, name, email, phone, company, message, config, pageTitle, pagePath, cyber: c.cyber, claim: c.claim, complaint: c.complaint },
+  });
   return reply(wantsJson, 200, { ok: true }, pagePath);
 }
 

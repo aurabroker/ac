@@ -76,6 +76,7 @@ function tagValue(tags, name) {
 function isFormEvent(data, contactTo) {
   const src = tagValue(data?.tags, 'zrodlo');
   if (src === 'alert') return false; // alert o alercie — bez pętli
+  if (src === 'triage') return false; // drugi e-mail z analizą AI (etap 1) — zgłoszenie ratuje alert o pierwszym
   if (src === 'formularz') return true;
   const to = (Array.isArray(data?.to) ? data.to : [data?.to]).filter(Boolean).map((a) => String(a).toLowerCase());
   return to.some((a) => a.includes(contactTo.toLowerCase()));

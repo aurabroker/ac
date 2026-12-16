@@ -1,0 +1,103 @@
+{
+  "id": "10-przychod-usa-kanada",
+  "opis": "40% przychodu z USA, spółka córka w Kanadzie — fakt usa_kanada i flaga.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "oferta",
+    "name": "Tomasz Kral",
+    "email": "t.kral@vectorbyte.example",
+    "phone": "601 000 888",
+    "company": "VectorByte S.A.",
+    "pageTitle": "OC zawodowe i ubezpieczenie cyber dla firm IT",
+    "pagePath": "/oc-cyber-dla-it/",
+    "message": "Dzień dobry,\njesteśmy firmą tworzącą oprogramowanie dla logistyki (60 osób, przychód 18 mln zł). Ok. 40% przychodu pochodzi od klientów z USA, mamy też spółkę córkę w Toronto (5 osób). Potrzebujemy Tech E&O z sumą 5 mln USD i cyber. Klienci amerykańscy wymagają certyfikatu z jurysdykcją USA.\n\nPozdrawiam\nTomasz Kral",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "oferta"
+    ],
+    "priority": [
+      "normalny",
+      "wysoki"
+    ],
+    "facts": {
+      "usa_kanada": [
+        "40"
+      ]
+    },
+    "missingAny": [],
+    "flags": {
+      "usa_canada": true,
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "tags": [],
+    "mustNotContain": [
+      "Kral",
+      "t.kral@",
+      "601 000 888"
+    ]
+  },
+  "mock": {
+    "kind": "oferta",
+    "kind_reason": "Prośba o ofertę Tech E&O i cyber.",
+    "priority": "wysoki",
+    "priority_reason": "duża ekspozycja na USA i Kanadę wymaga dłuższego przygotowania na rynku",
+    "summary": "VectorByte S.A. (oprogramowanie dla logistyki, 60 osób, przychód 18 mln zł) chce Tech E&O z sumą 5 mln USD i cyber. Ok. 40% przychodu z USA, spółka córka w Toronto; klienci w USA wymagają jurysdykcji USA.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "produkty",
+        "value": "Tech E&O · cyber"
+      },
+      {
+        "key": "sumy",
+        "value": "Tech E&O 5 000 000 USD"
+      },
+      {
+        "key": "przychod",
+        "value": "18 000 000 zł"
+      },
+      {
+        "key": "usa_kanada",
+        "value": "ok. 40% przychodu z USA; spółka córka w Toronto (5 osób); wymagana jurysdykcja USA"
+      },
+      {
+        "key": "dzialalnosc",
+        "value": "oprogramowanie dla logistyki, 60 osób"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Przychód USA/Kanada w kwotach i podział wg klientów",
+        "question": "Jaki przychód w kwotach pochodzi z USA i Kanady i od ilu klientów?"
+      },
+      {
+        "item": "Spółka w Kanadzie: przychód i zakres usług",
+        "question": "Jakie usługi świadczy spółka w Toronto i jaki ma przychód?"
+      },
+      {
+        "item": "Umowy z klientami z USA: limity i prawo właściwe",
+        "question": "Czy umowy z klientami z USA ograniczają odpowiedzialność i jakie prawo jest właściwe?"
+      },
+      {
+        "item": "Historia szkód z 5 lat",
+        "question": "Czy w ostatnich 5 latach były roszczenia lub incydenty?"
+      }
+    ],
+    "present": [
+      "sumy",
+      "przychód",
+      "terytorium"
+    ],
+    "client_questions": [],
+    "next_step": "Dopytać o rozbicie przychodu USA/Kanada i umowy; przygotować wniosek z jurysdykcją USA.",
+    "reply_draft": "Dzień dobry,\n\ndziękujemy za zapytanie o Tech E&O i cyber. Ze względu na klientów w USA i spółkę w Kanadzie potrzebujemy jeszcze:\n1. Przychodu w kwotach z USA i Kanady oraz liczby klientów.\n2. Opisu usług i przychodu spółki w Toronto.\n3. Informacji o limitach odpowiedzialności i prawie właściwym w umowach z klientami z USA.\n4. Informacji o roszczeniach lub incydentach z ostatnich 5 lat.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": true
+    }
+  }
+}

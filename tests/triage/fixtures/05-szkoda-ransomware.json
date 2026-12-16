@@ -1,0 +1,98 @@
+{
+  "id": "05-szkoda-ransomware",
+  "opis": "Incydent ransomware w toku, klient wybrał „Szkoda lub roszczenie” — priorytet pilny, cyber.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "szkoda",
+    "name": "Paweł Zieliński",
+    "email": "p.zielinski@datakraft.example",
+    "phone": "698 000 111",
+    "company": "DATAKRAFT S.A.",
+    "pageTitle": "Ubezpieczenie cyber dla firm",
+    "pagePath": "/ubezpieczenie-cyber/",
+    "message": "Dzień dobry,\nzgłaszam szkodę z polisy cyber. Dziś w nocy ransomware zaszyfrował dwa serwery z danymi klientów, systemy stoją od 4:00. Odcięliśmy sieć, okupu nie płacimy.\n\nProszę o pilny kontakt:\n1. Kogo mamy powiadomić i w jakim terminie?\n2. Czy ubezpieczyciel zapewnia zespół reagowania na incydenty?\n\nPaweł Zieliński\nDyrektor IT",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "szkoda"
+    ],
+    "priority": [
+      "pilny"
+    ],
+    "facts": {},
+    "missingAny": [
+      "polis"
+    ],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "questionsMin": 2,
+    "tags": [],
+    "mustNotContain": [
+      "Zieliński",
+      "p.zielinski@",
+      "698 000 111"
+    ]
+  },
+  "mock": {
+    "kind": "szkoda",
+    "kind_reason": "Atak ransomware w toku — zgłoszenie szkody z polisy cyber.",
+    "priority": "pilny",
+    "priority_reason": "incydent trwa od dziś 4:00, systemy nie działają",
+    "summary": "DATAKRAFT S.A. zgłasza szkodę z polisy cyber: dziś w nocy ransomware zaszyfrował dwa serwery z danymi klientów, systemy nie działają od 4:00. Sieć odcięta, okupu nie płacą. Pytają o powiadomienia i zespół reagowania.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "produkty",
+        "value": "ubezpieczenie cyber (polisa — do potwierdzenia)"
+      },
+      {
+        "key": "szkody",
+        "value": "ransomware, 2 serwery z danymi klientów, przestój od 16.12.2026 4:00"
+      },
+      {
+        "key": "dane_osobowe",
+        "value": "dane klientów na zaszyfrowanych serwerach — możliwe obowiązki z RODO"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Numer polisy cyber",
+        "question": "Proszę podać numer polisy cyber."
+      },
+      {
+        "item": "Godzina wykrycia i opis zdarzenia",
+        "question": "O której wykryli Państwo atak i co już zrobiono?"
+      },
+      {
+        "item": "Czy dane osobowe mogły wyciec",
+        "question": "Czy są oznaki, że dane klientów zostały skopiowane?"
+      }
+    ],
+    "present": [
+      "rodzaj zdarzenia",
+      "czas zdarzenia"
+    ],
+    "client_questions": [
+      {
+        "question": "Kogo mamy powiadomić i w jakim terminie?",
+        "answer": "Najpierw ubezpieczyciela przez infolinię szkodową z polisy; przy naruszeniu danych osobowych zwykle także organ nadzorczy w ciągu 72 godzin — potwierdzimy telefonicznie.",
+        "basis": "wiedza ogólna — sprawdź"
+      },
+      {
+        "question": "Czy ubezpieczyciel zapewnia zespół reagowania?",
+        "answer": "Wiele polis cyber daje dostęp do zespołu reagowania na incydenty — zależy od warunków polisy.",
+        "basis": "wiedza ogólna — sprawdź"
+      }
+    ],
+    "next_step": "Oddzwonić natychmiast i uruchomić zgłoszenie u ubezpieczyciela (infolinia incydentowa z polisy).",
+    "reply_draft": "Dzień dobry,\n\notrzymaliśmy zgłoszenie i zaraz zadzwonimy. Żeby przyspieszyć zgłoszenie u ubezpieczyciela, prosimy przygotować:\n1. Numer polisy cyber.\n2. Godzinę wykrycia ataku i opis tego, co już zrobiono.\n3. Informację, czy są oznaki, że dane klientów zostały skopiowane.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

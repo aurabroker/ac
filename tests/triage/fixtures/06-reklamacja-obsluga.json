@@ -1,0 +1,72 @@
+{
+  "id": "06-reklamacja-obsluga",
+  "opis": "Reklamacja na obsługę brokera, wybór „Reklamacja” — termin 30 dni liczy kod.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "reklamacja",
+    "name": "Anna Wójcik",
+    "email": "a.wojcik@biuroprojekt.example",
+    "phone": "",
+    "company": "Biuro Projekt Anna Wójcik",
+    "pageTitle": "Reklamacje",
+    "pagePath": "/reklamacje/",
+    "message": "Składam reklamację. 3 tygodnie temu opłaciłam składkę, a do dziś nie dostałam dokumentów polisy, mimo dwóch przypomnień. Klient wymaga ode mnie potwierdzenia ubezpieczenia do końca miesiąca. Proszę o odpowiedź e-mailem.\n\nAnna Wójcik",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "reklamacja"
+    ],
+    "priority": [
+      "wysoki",
+      "pilny"
+    ],
+    "facts": {},
+    "missingAny": [],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "tags": [],
+    "mustNotContain": [
+      "Wójcik",
+      "a.wojcik@"
+    ]
+  },
+  "mock": {
+    "kind": "reklamacja",
+    "kind_reason": "Klientka składa reklamację na brak dokumentów polisy po opłaceniu składki.",
+    "priority": "wysoki",
+    "priority_reason": "reklamacja; klientka potrzebuje potwierdzenia do 31.12.2026",
+    "summary": "Klientka (biuro projektowe, JDG) składa reklamację: opłaciła składkę 3 tygodnie temu i nie dostała dokumentów polisy mimo dwóch przypomnień. Potrzebuje potwierdzenia ubezpieczenia dla swojego klienta do końca miesiąca. Prosi o odpowiedź e-mailem.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "termin",
+        "value": "potwierdzenie ubezpieczenia potrzebne do 31.12.2026"
+      },
+      {
+        "key": "inne",
+        "value": "składka opłacona ok. 3 tygodnie temu; 2 przypomnienia bez odpowiedzi; odpowiedź e-mailem"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Numer polisy lub oferty",
+        "question": "Prosimy o numer polisy albo oferty, której dotyczy płatność."
+      }
+    ],
+    "present": [
+      "opis sprawy",
+      "forma odpowiedzi"
+    ],
+    "client_questions": [],
+    "next_step": "Sprawdzić u ubezpieczyciela status polisy, wysłać dokumenty lub potwierdzenie i odpowiedzieć na reklamację na piśmie (e-mailem).",
+    "reply_draft": "Dzień dobry,\n\npotwierdzamy przyjęcie reklamacji dotyczącej dokumentów polisy. Odpowiemy na nią na piśmie, e-mailem, w ustawowym terminie — postaramy się wcześniej, biorąc pod uwagę termin u Pani klienta. Żeby przyspieszyć sprawę, prosimy o numer polisy albo oferty, której dotyczy płatność.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

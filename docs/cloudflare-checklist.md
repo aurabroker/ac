@@ -37,8 +37,20 @@ Serwis: projekt **Cloudflare Pages `aura-web`** (statyczny build Astro, `public/
 - [x] **Email Obfuscation:** Off (5.11; wcześniej On) (wstrzykuje skrypt — CSP). **Rocket Loader:** Off.
 - [ ] **Reguły cache:** bez „Cache Everything” dla HTML (statyczne zasoby `/_astro/*` mają `immutable` z `_headers`).
 - [ ] **HSTS** etap 1: `max-age=86400`, bez `includeSubDomains`, bez preload; etap 2 (po audycie wszystkich nazw DNS): 6 miesięcy z `includeSubDomains`.
-- [x] **Web Analytics** (beacon JS): Off dla `www.auraconsulting.pl` — Configuration Rule „Disable RUM” dla `http.host eq "www.auraconsulting.pl"` (5.11; automatycznie wstrzykiwany `beacon.min.js` łamał CSP i przeczył polityce prywatności). Reguła Web Analytics strefy (include `*`, auto-install) bez zmian — subdomeny mierzone jak wcześniej. Pomiar ruchu w przeglądarce: GA4 za zgodą (gałąź `feat/ga4-consent`, CSP już ma źródła Google) — reguła „Disable RUM” zostaje.
+- [x] **Web Analytics** (beacon JS): Off dla `www.auraconsulting.pl` — Configuration Rule „Disable RUM” dla `http.host eq "www.auraconsulting.pl"` (5.11; automatycznie wstrzykiwany `beacon.min.js` łamał CSP i przeczył polityce prywatności). Reguła Web Analytics strefy (include `*`, auto-install) bez zmian — subdomeny mierzone jak wcześniej. **Web Analytics zostaje wyłączony** — pomiar ruchu w przeglądarce robi wyłącznie GA4 za zgodą z banera (działa od 5.11.2026; `src/lib/analytics.ts`, `docs/CONVENTIONS.md` §1 zasada 12). Włączenie beaconu Cloudflare oznaczałoby skrypt bez zgody, zmianę CSP i polityki prywatności — reguła „Disable RUM” zostaje. Zbiorcze statystyki serwera w panelu Cloudflare (bez skryptu i cookies) działają niezależnie i opisuje je polityka.
 - [ ] Powiadomienia: certyfikaty, błędy Workera, wzrost 5xx/1015/1027 dla botów.
+
+- **Zmienne Pages Functions** (Pages → `aura-web` → Settings → Variables and Secrets; działają od następnego wdrożenia):
+
+  | Zmienna | Środowisko | Do czego | Bez niej |
+  |---|---|---|---|
+  | `RESEND_API_KEY` (secret), `CONTACT_TO`, `CONTACT_FROM` | Production, Preview | formularz → Resend | formularz odpowiada 503 i pokazuje telefon |
+  | `CONTACT_ENV` = `preview` | tylko Preview | `[PODGLĄD]` w temacie | temat podglądu wygląda jak produkcyjny |
+  | `TURNSTILE_SECRET_KEY` (secret) | Production, Preview | sprawdzanie tokenu Turnstile | formularz działa bez Turnstile (jak przed 9.11) |
+  | `RESEND_WEBHOOK_SECRET` (secret), `ALERT_TO` | Production | alert o odbiciach (punkt niżej) | `/api/resend-webhook` odpowiada 503, alertów nie ma |
+  | `ANTHROPIC_API_KEY` (secret), `TRIAGE_ENABLED` = `1`, opcjonalnie `TRIAGE_DAILY_LIMIT`, `TRIAGE_KNOWLEDGE` | **nie ustawiać** przed decyzjami z `docs/TODO-wlasciciel.md` §3c | etap 1 „AI w skrzynce” (`docs/etap1-ai-triage.md`) | etap 1 wyłączony — stan zamierzony |
+
+  Zmiany 16.12.2026 (pole „Czego dotyczy?”, nowy temat, GA4 tylko na produkcji) nie wymagają nowych zmiennych.
 
 - [ ] **Alert o niedostarczonych zgłoszeniach z formularza** (`functions/api/resend-webhook.js`, 9.11.2026): webhook Resend → `https://www.auraconsulting.pl/api/resend-webhook` na zdarzenia `email.bounced`, `email.suppressed`, `email.failed`. Zmienne w Cloudflare Pages (Production): `RESEND_WEBHOOK_SECRET` (secret, „Signing secret” webhooka z panelu Resend) i `ALERT_TO` (adres inny niż `CONTACT_TO`). Bez nich funkcja odpowiada 503 i alertów nie ma. Powód: 6.11 jedno odbicie zablokowało `CONTACT_TO` w Resend i przez 3 dni zgłoszenia nie docierały.
 

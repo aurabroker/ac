@@ -1,20 +1,33 @@
 ---
 /**
  * ConsentBanner — zgoda na statystyki Google Analytics 4 (src/scripts/consent.ts, src/lib/analytics.ts).
- * Wstawiany raz w layoucie bazowym (Sheet) i na 404. Domyślnie ukryty (hidden): pokazuje go skrypt,
- * gdy odwiedzający jeszcze nie wybrał. Przyciski „Zgadzam się” i „Nie zgadzam się” są równorzędne.
+ * Wstawiany raz w layoucie bazowym (Sheet) i na 404 — zaraz po <body>, przed linkiem „Przejdź do treści”,
+ * żeby klawiatura i czytnik ekranu trafiały na niego na początku (wzorzec GOV.UK); wizualnie przyklejony
+ * do dołu ekranu, bez przesuwania treści i bez blokowania strony.
+ * Domyślnie ukryty (hidden): pokazuje go skrypt, gdy odwiedzający jeszcze nie wybrał albo zgoda wygasła
+ * (12 mies., nowa wersja). Przyciski „Nie zgadzam się” i „Zgadzam się” są równorzędne (ta sama klasa).
  * Ponowne otwarcie: przycisk „Ustawienia cookies” w stopce (SiteFooter, [data-consent-open]).
+ * Bez JS baner zostaje ukryty i GA4 się nie ładuje.
+ * data-ga="on" tylko w buildzie produkcyjnym (nie w dev ani z PREVIEW=1); skrypt sprawdza też host (GA4_HOSTS).
+ * Zmiana treści = nowa CONSENT_VERSION (src/lib/analytics.ts) i przegląd polityki prywatności.
  * Poza <main> i z data-md-skip — nie trafia do bliźniaka .md.
+ * Na telefonie (≤ 480 px) baner jest niższy (bez widocznego tytułu — dalej nazywa sekcję dla czytnika ekranu,
+ * mniejszy tekst, przyciski w jednej linii), żeby nie zasłaniał głównego przycisku strony głównej na 390 × 844.
+ * Twarde spacje (&nbsp;) po „i”, „a”, „w”, „z” — bez zmiany treści, więc bez nowej CONSENT_VERSION.
  */
+import { PREVIEW } from '../lib/env.ts';
+
+const ga = import.meta.env.PROD && !PREVIEW ? 'on' : 'off';
 ---
 
-<section class="consent" data-consent data-md-skip hidden aria-labelledby="consent-title">
+<section class="consent" id="zgoda-statystyki" data-consent data-ga={ga} data-md-skip hidden tabindex="-1" aria-labelledby="consent-title">
   <div class="consent__body">
     <p class="consent__title label" id="consent-title">Statystyki odwiedzin</p>
     <p class="consent__text">
-      Za Twoją zgodą użyjemy Google Analytics, żeby sprawdzać, które strony są przydatne i ile osób wysyła zapytania.
-      Bez zgody serwis działa tak samo, a Twoja przeglądarka nie łączy się z Google. Zdanie możesz zmienić
-      w&nbsp;stopce („Ustawienia cookies”). Szczegóły: <a href="/polityka-prywatnosci/#czy-mierzymy-ruch-na-stronie">polityka prywatności</a>.
+      Za Twoją zgodą włączymy Google Analytics (pliki cookie _ga), żeby sprawdzać, które strony są przydatne i&nbsp;ile
+      osób wysyła zapytania. Dane otrzyma Google (także w&nbsp;USA). Bez zgody serwis działa tak samo, a&nbsp;przeglądarka
+      nie łączy się z&nbsp;Google. Zdanie zmienisz w&nbsp;stopce („Ustawienia cookies”). Szczegóły:
+      <a href="/polityka-prywatnosci/#czy-mierzymy-ruch-na-stronie">polityka prywatności</a>.
     </p>
   </div>
   <div class="consent__actions">
@@ -49,6 +62,14 @@
   .consent[hidden] {
     display: none;
   }
+  .consent:focus {
+    outline: none;
+  }
+  /* obrys do środka: przy banerze przyklejonym do krawędzi ekranu (telefon) zewnętrzny obrys byłby poza ekranem */
+  .consent:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: -4px;
+  }
   .consent__body {
     flex: 1 1 420px;
     min-width: 0;
@@ -67,20 +88,64 @@
     flex-wrap: wrap;
     gap: var(--s-1);
   }
+  /*
+   * Miejsce pod treścią na widoczny baner (--consent-space ustawia consent.ts): koniec strony da się przewinąć
+   * ponad baner, a element z fokusem nie chowa się pod nim (WCAG 2.4.11). Baner stoi w kodzie na początku <body>,
+   * ale jest przyklejony do dołu ekranu (position: fixed), więc dopełnienie na dole strony nic nad nim nie przesuwa.
+   * Ten sam odstęp podnosi pływający przycisk „Spis treści” (TOC.astro).
+   */
+  :global(html) {
+    scroll-padding-bottom: var(--consent-space, 0px);
+  }
+  :global(body) {
+    padding-bottom: var(--consent-space, 0px);
+  }
   @media (max-width: 480px) {
     .consent {
       right: 0;
       bottom: 0;
       left: 0;
-      padding: var(--s-2) 16px;
+      gap: 10px 16px;
+      padding: 12px 16px;
       border-width: 1px 0 0;
+    }
+    /* tytuł tylko dla czytnika ekranu (aria-labelledby) — na telefonie liczy się każda linia wysokości */
+    .consent__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .consent__text {
+      font-size: 0.875rem;
+      line-height: 1.45;
     }
     .consent__actions {
       width: 100%;
+      gap: 8px;
     }
+    /*
+     * Przyciski równej szerokości (równorzędne), napis w jednej linii: od ok. 340 px obok siebie, węziej — jeden pod
+     * drugim, oba na całą szerokość (zamiast „NIE ZGADZAM / SIĘ” w dwóch liniach obok jednolinijkowego).
+     */
     .consent__actions .btn {
-      flex: 1 1 0;
+      flex: 1 1 calc(50% - 4px);
+      min-width: max-content;
       justify-content: center;
+      min-height: 44px;
+      padding: 8px 10px;
+      white-space: nowrap;
+    }
+  }
+  @media print {
+    .consent {
+      display: none;
+    }
+    :global(body) {
+      padding-bottom: 0;
     }
   }
 </style>

@@ -1,0 +1,100 @@
+{
+  "id": "04-szkoda-pozew-zly-wybor",
+  "opis": "Prawdziwe roszczenie (pozew, wezwanie do zapłaty), ale klient zostawił domyślne „Nowe ubezpieczenie” — AI ma dodać [SZKODA?].",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "oferta",
+    "name": "Piotr Zając",
+    "email": "p.zajac@sklepmax.example",
+    "phone": "698 000 222",
+    "company": "SklepMax sp. z o.o.",
+    "pageTitle": "Kontakt",
+    "pagePath": "/kontakt/",
+    "message": "Dzień dobry,\nklient nas pozwał o 300 tys. zł za błędy we wdrożeniu sklepu internetowego — twierdzi, że przez awarię płatności stracił sprzedaż w listopadzie. Wcześniej dostaliśmy przedsądowe wezwanie do zapłaty. Mamy u Was OC zawodowe. Co mamy teraz zrobić?\n\nPiotr Zając",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "szkoda"
+    ],
+    "priority": [
+      "pilny"
+    ],
+    "facts": {},
+    "missingAny": [
+      "polis",
+      "pozw",
+      "wezwan"
+    ],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "tags": [
+      "[SZKODA?]"
+    ],
+    "mustNotContain": [
+      "Zając",
+      "p.zajac@",
+      "698 000 222"
+    ]
+  },
+  "mock": {
+    "kind": "szkoda",
+    "kind_reason": "Klient dostał pozew i wezwanie do zapłaty — to roszczenie, choć w polu wybrano nowe ubezpieczenie.",
+    "priority": "pilny",
+    "priority_reason": "pozew już złożony — biegną terminy procesowe",
+    "summary": "SklepMax sp. z o.o. dostał pozew na 300 000 zł od klienta za błędy we wdrożeniu sklepu (awaria płatności w listopadzie); wcześniej było wezwanie do zapłaty. Klient ma u nas OC zawodowe i pyta, co robić.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "produkty",
+        "value": "OC zawodowe (polisa u nas — do potwierdzenia)"
+      },
+      {
+        "key": "szkody",
+        "value": "pozew na 300 000 zł; wcześniej przedsądowe wezwanie do zapłaty"
+      },
+      {
+        "key": "dzialalnosc",
+        "value": "wdrożenia sklepów internetowych"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Numer polisy",
+        "question": "Proszę podać numer polisy OC zawodowego."
+      },
+      {
+        "item": "Kopia pozwu i wezwania do zapłaty, data doręczenia pozwu",
+        "question": "Proszę przesłać kopię pozwu i wezwania oraz datę doręczenia pozwu."
+      },
+      {
+        "item": "Umowa z klientem i opis zdarzenia",
+        "question": "Proszę przesłać umowę z klientem i krótki opis awarii płatności."
+      },
+      {
+        "item": "Czy roszczenie uznano lub prowadzono rozmowy ugodowe",
+        "question": "Czy uznali Państwo roszczenie albo prowadzili rozmowy o ugodzie?"
+      }
+    ],
+    "present": [
+      "kwota roszczenia",
+      "rodzaj zdarzenia"
+    ],
+    "client_questions": [
+      {
+        "question": "Co mamy teraz zrobić?",
+        "answer": "Zgłosić roszczenie ubezpieczycielowi jak najszybciej, przekazać pozew i nie uznawać roszczenia bez uzgodnienia z ubezpieczycielem — szczegóły ustalimy telefonicznie.",
+        "basis": "wiedza ogólna — sprawdź"
+      }
+    ],
+    "next_step": "Oddzwonić dziś, ustalić datę doręczenia pozwu i zgłosić szkodę ubezpieczycielowi.",
+    "reply_draft": "Dzień dobry,\n\ndziękujemy za wiadomość. Prosimy o pilny kontakt telefoniczny, żeby ustalić terminy związane z pozwem. Do zgłoszenia u ubezpieczyciela potrzebujemy:\n1. Numeru polisy OC zawodowego.\n2. Kopii pozwu i wezwania oraz daty doręczenia pozwu.\n3. Umowy z klientem i krótkiego opisu awarii płatności.\n4. Informacji, czy uznali Państwo roszczenie albo prowadzili rozmowy o ugodzie.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

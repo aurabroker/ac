@@ -1,0 +1,176 @@
+{
+  "id": "02-nowe-ai-jdg-pytania",
+  "opis": "Nowa JDG, wdrożenia AI, 8 pytań o zakres (słowo „szkody” w pytaniu — to nie szkoda); podwykonawca, dostęp do danych klientów.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "oferta",
+    "name": "Karolina Mazur",
+    "email": "kontakt@mazur-automatyzacje.example",
+    "phone": "+48 721-000-456",
+    "company": "MAZUR AUTOMATYZACJE KAROLINA MAZUR",
+    "pageTitle": "Ubezpieczenie AI: OC i cyber dla firm tworzących AI",
+    "pagePath": "/ubezpieczenie-ai/",
+    "message": "Dzień dobry,\nod stycznia startuję z jednoosobową działalnością — doradztwo i wdrożenia automatyzacji z AI (agenci, integracje z CRM, chatboty) dla firm w Polsce. Przychód w pierwszym roku szacuję na 100–150 tys. zł. Część projektów realizuję z partnerem-podwykonawcą (też JDG). Przy wdrożeniach mam dostęp do danych klientów (CRM, skrzynki e-mail).\n\nInteresują mnie warianty sumy gwarancyjnej 500 tys. i 1 mln zł. Mam kilka pytań:\n1. Czy polisa obejmuje szkody wynikające z błędów modelu AI (np. błędna odpowiedź chatbota, przez którą klient straci pieniądze)?\n2. Co, jeśli błąd popełni podwykonawca — czy ubezpieczyciel będzie dochodził od niego regresu?\n3. Czy wyciek danych klienta z mojej winy jest objęty, czy potrzebuję osobnego cyber?\n4. Jakie są najważniejsze wyłączenia?\n5. Czy polisa obejmuje usługi wykonywane nieodpłatnie (pilotaże)?\n6. Jak działa claims made, data retroaktywna i dodatkowy okres zgłaszania roszczeń?\n7. Jaki jest udział własny i czy koszty obrony są w sumie gwarancyjnej, czy ponad nią?\n8. Czy PKD i opis działalności we wniosku muszą dokładnie odpowiadać temu, co robię?\n\nPozdrawiam\nKarolina Mazur",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "oferta"
+    ],
+    "priority": [
+      "wysoki",
+      "pilny"
+    ],
+    "facts": {
+      "sumy": [
+        "500"
+      ],
+      "podwykonawcy": [
+        ""
+      ]
+    },
+    "missingAny": [
+      "PKD",
+      "NIP",
+      "umow"
+    ],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "questionsMin": 6,
+    "tags": [],
+    "mustNotContain": [
+      "Mazur",
+      "kontakt@mazur",
+      "721-000-456"
+    ]
+  },
+  "mock": {
+    "kind": "oferta",
+    "kind_reason": "„Szkody wynikające z błędów modelu AI” to pytanie o zakres przed zakupem, nie zgłoszenie szkody.",
+    "priority": "wysoki",
+    "priority_reason": "start działalności 1.01.2027 — za 16 dni",
+    "summary": "Nowa jednoosobowa działalność (start w styczniu 2027): doradztwo i wdrożenia automatyzacji AI dla firm w Polsce, z jednym podwykonawcą i dostępem do danych klientów. Chce OC zawodowego w 2 wariantach sumy i odpowiedzi na 8 pytań o zakres.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "produkty",
+        "value": "OC zawodowe (Tech E&O); cyber — pyta, czy potrzebny (pyt. 3)"
+      },
+      {
+        "key": "sumy",
+        "value": "500 000 zł lub 1 000 000 zł"
+      },
+      {
+        "key": "przychod",
+        "value": "100 000–150 000 zł (prognoza na 1. rok)"
+      },
+      {
+        "key": "klienci",
+        "value": "firmy w Polsce"
+      },
+      {
+        "key": "dzialalnosc",
+        "value": "agenci AI, integracje z CRM, chatboty"
+      },
+      {
+        "key": "podwykonawcy",
+        "value": "tak, 1 partner (JDG) — pyt. 2 o regres"
+      },
+      {
+        "key": "dane_osobowe",
+        "value": "tak — CRM i skrzynki e-mail klientów"
+      },
+      {
+        "key": "szkody",
+        "value": "brak historii (nowa działalność)"
+      },
+      {
+        "key": "termin",
+        "value": "ochrona od 1.01.2027"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Data rozpoczęcia działalności, NIP i PKD",
+        "question": "Od jakiej daty działa firma i jakie ma PKD?"
+      },
+      {
+        "item": "Doświadczenie zawodowe i dotychczasowe projekty",
+        "question": "Ile lat pracuje Pani przy wdrożeniach i jakie projekty Pani prowadziła?"
+      },
+      {
+        "item": "Branże klientów i największe zlecenie",
+        "question": "W jakich branżach działają klienci i jaka jest wartość największego zlecenia?"
+      },
+      {
+        "item": "Wzór umowy z klientem (limit odpowiedzialności, kary)",
+        "question": "Czy może Pani przesłać wzór umowy z klientem?"
+      },
+      {
+        "item": "Umowa z podwykonawcą i jego OC",
+        "question": "Czy podwykonawca ma własne OC zawodowe?"
+      },
+      {
+        "item": "Zabezpieczenia do cyber: MFA, kopie zapasowe, dostępy klientów",
+        "question": "Jak przechowuje Pani dostępy do systemów klientów (MFA, menedżer haseł)?"
+      }
+    ],
+    "present": [
+      "sumy",
+      "przychód",
+      "terytorium",
+      "opis usług"
+    ],
+    "client_questions": [
+      {
+        "question": "Czy polisa obejmuje szkody z błędów modelu AI?",
+        "answer": "Zwykle OC zawodowe IT obejmuje roszczenia z błędów w usłudze, także gdy błąd wynika z działania modelu AI — zależy to od definicji usług i wyłączeń w polisie. Zakres potwierdzamy w ofercie.",
+        "basis": "wiedza ogólna — sprawdź"
+      },
+      {
+        "question": "Czy ubezpieczyciel będzie dochodził regresu od podwykonawcy?",
+        "answer": "Często tak, chyba że polisa obejmuje podwykonawców jako ubezpieczonych albo zrzeka się regresu — to warunek do sprawdzenia w ofercie.",
+        "basis": "wiedza ogólna — sprawdź"
+      },
+      {
+        "question": "Czy wyciek danych klienta z mojej winy jest objęty?",
+        "answer": "Roszczenia klienta mogą być w OC zawodowym, ale koszty własne po incydencie (np. powiadomienia, informatyka śledcza) zwykle obejmuje ubezpieczenie cyber.",
+        "basis": "wiedza ogólna — sprawdź"
+      },
+      {
+        "question": "Jakie są najważniejsze wyłączenia?",
+        "answer": "Zależą od polisy; typowe to szkody znane przed zawarciem umowy, kary umowne ponad odpowiedzialność ustawową i działanie umyślne. Pełną listę podamy przy ofercie.",
+        "basis": "wiedza ogólna — sprawdź"
+      },
+      {
+        "question": "Czy polisa obejmuje usługi nieodpłatne (pilotaże)?",
+        "answer": "To zależy od opisu działalności w polisie — warto wpisać pilotaże do opisu usług.",
+        "basis": "wiedza ogólna — sprawdź"
+      },
+      {
+        "question": "Jak działa claims made, retro i dodatkowy okres zgłaszania?",
+        "answer": "Polisa claims made obejmuje roszczenia zgłoszone w okresie ubezpieczenia, za błędy popełnione po dacie retroaktywnej; dodatkowy okres zgłaszania pozwala zgłosić roszczenie po wygaśnięciu polisy.",
+        "basis": "wiedza ogólna — sprawdź"
+      },
+      {
+        "question": "Jaki jest udział własny i czy koszty obrony są w sumie?",
+        "answer": "Udział własny i to, czy koszty obrony są w sumie gwarancyjnej, określa oferta — podamy oba warianty.",
+        "basis": "wiedza ogólna — sprawdź"
+      },
+      {
+        "question": "Czy PKD i opis działalności muszą odpowiadać temu, co robię?",
+        "answer": "Opis działalności we wniosku powinien oddawać rzeczywiste usługi — od niego zależy zakres ochrony.",
+        "basis": "wiedza ogólna — sprawdź"
+      }
+    ],
+    "next_step": "Odpowiedzieć na 8 pytań, dopytać o braki i przygotować wniosek Tech E&O w 2 wariantach; cyber jako opcja.",
+    "reply_draft": "Dzień dobry,\n\ndziękuję za zapytanie o OC zawodowe dla działalności związanej z wdrożeniami AI. Żeby przygotować wniosek w obu wariantach sumy, potrzebuję jeszcze kilku informacji:\n1. Od jakiej daty działa firma i jakie ma PKD?\n2. Ile lat pracuje Pani przy wdrożeniach i jakie projekty Pani prowadziła?\n3. W jakich branżach działają klienci i jaka jest wartość największego zlecenia?\n4. Czy może Pani przesłać wzór umowy z klientem?\n5. Czy podwykonawca ma własne OC zawodowe?\n6. Jak przechowuje Pani dostępy do systemów klientów (MFA, menedżer haseł)?\n\nNa pytania o zakres odpowiemy szczegółowo przy ofercie — zależą od warunków konkretnej polisy.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

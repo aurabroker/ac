@@ -1,23 +1,34 @@
 ---
 /**
  * Formularz kontaktowy → POST /api/kontakt (Cloudflare Pages Function → Resend).
- * Temat e-maila: znacznik serwisu i tytuł strony — „[AI_AURA] [<pageTitle>] Zapytanie od <imię>”; ze stron działu cyber
- * (pole `topic`) i przy pytaniach o cyber — „[CYBER_AURA] …” (functions/api/kontakt.js).
+ * Temat e-maila (od 16.12.2026): „[AI_AURA] [SZKODA] [REKLAMACJA] <Firma (imię)> · <pageTitle>”; ze stron działu cyber
+ * (pole `topic`) i przy pytaniach o cyber — „[CYBER_AURA] …”. Opis: functions/api/kontakt.js, budowa: functions/_lib/mail.js.
  * Działa bez JS: zwykły POST z walidacją przeglądarki, powrót 303 na #formularz-wyslano albo #formularz-blad
  * (komunikat odsłania CSS :target). Z JS — fetch i błędy przy polach; skrypt ładuje się dopiero przy pierwszym
  * fokusie w formularzu albo przekazaniu podsumowania z konfiguratora (zdarzenie `cform-config`, sessionStorage).
  * Ochrona przed spamem: Cloudflare Turnstile w [data-turnstile] (src/lib/turnstile.ts) — zwykle niewidoczny;
  * bez JS wysyłka jest odrzucana (komunikat w <noscript> wskazuje telefon).
+ * „Czego dotyczy?” (radio `kind`, od 16.12.2026): lista, wartości i podpowiedzi w functions/_lib/kinds.js (wspólne
+ * z /api/kontakt); domyślnie „Nowe ubezpieczenie / oferta” (albo props `kind`), a link `?dotyczy=<wartość>#formularz`
+ * zaznacza opcję po wczytaniu strony. Wybór „Szkoda lub roszczenie” odsłania (sam CSS) podpowiedź z telefonem — na
+ * telefonie zaraz pod tą opcją. Pod polem wiadomości podpowiedź, co napisać, dla wybranej opcji (sam CSS; wszystkie
+ * leżą w jednym miejscu siatki, więc wysokość jest stała i nic nie przeskakuje; opis pola dla czytnika ekranu
+ * przełącza skrypt niżej). W temacie e-maila: [SZKODA] / [REKLAMACJA].
  */
 import Icon from './Icon.astro';
 import { SITE } from '../lib/site.ts';
 import { getRoutes } from '../lib/routes.ts';
+import { KINDS, KIND_DEFAULT, KIND_PARAM, type Kind } from '../../functions/_lib/kinds.js';
 
 interface Props {
   /** Tytuł podstrony — trafia do tematu wiadomości. */
   pageTitle: string;
+  /** Opcja „Czego dotyczy?” zaznaczona na starcie (domyślnie „oferta”; zwykle zamiast tego link ?dotyczy=…). */
+  kind?: Kind;
 }
 const { pageTitle } = Astro.props;
+const kind: Kind = Astro.props.kind ?? KIND_DEFAULT;
+const msgDescribedBy = (k: Kind) => `cf-msg-${k} cf-message-hint cf-message-err`;
 const pageUrl = new URL(Astro.url.pathname, SITE.url).href;
 // dział cyber (strona filaru i artykuły z hub: /ubezpieczenie-cyber/) → znacznik [CYBER_AURA] w temacie wiadomości
 const CYBER_HUB = '/ubezpieczenie-cyber/';
@@ -44,6 +55,30 @@ const topic = Astro.url.pathname.startsWith(CYBER_HUB) || hub === CYBER_HUB ? 'c
     </div>
 
     <div class="cform__grid">
+      <fieldset class="cform__field cform__field--wide cform__kind" aria-describedby="cf-kind-err" data-cform-kind={KIND_PARAM}>
+        <legend>Czego dotyczy?</legend>
+        <div class="cform__kinds">
+          {
+            KINDS.map((k) => (
+              <label class="cform__kindopt">
+                <input
+                  type="radio"
+                  name="kind"
+                  value={k.value}
+                  checked={k.value === kind}
+                  required
+                  aria-describedby={k.value === 'szkoda' ? 'cf-kind-hint' : undefined}
+                />
+                <span>{k.label}</span>
+              </label>
+            ))
+          }
+          <p class="cform__kindhint" id="cf-kind-hint">
+            Pilne? Zadzwoń: <a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a>
+          </p>
+        </div>
+        <p class="cform__err" id="cf-kind-err" data-err="kind"></p>
+      </fieldset>
       <div class="cform__field">
         <label for="cf-name">Imię i nazwisko <span class="cform__req" aria-hidden="true">*</span></label>
         <input id="cf-name" name="name" type="text" required autocomplete="name" maxlength="120" aria-describedby="cf-name-err" />
@@ -64,14 +99,17 @@ const topic = Astro.url.pathname.startsWith(CYBER_HUB) || hub === CYBER_HUB ? 'c
       </div>
       <div class="cform__field cform__field--wide">
         <label for="cf-message">W czym możemy pomóc? <span class="cform__req" aria-hidden="true">*</span></label>
-        <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="5000" aria-describedby="cf-message-hint cf-message-err" placeholder="Np. czym zajmuje się firma, gdzie są klienci (Polska, UE, USA), czego wymagają umowy, kiedy kończy się obecna polisa."></textarea>
+        <textarea id="cf-message" name="message" rows="5" required minlength="10" maxlength="5000" aria-describedby={msgDescribedBy(kind)} data-cform-message></textarea>
+        <div class="cform__kindmsgs">
+          {KINDS.map((k) => <p class={`cform__kindmsg cform__kindmsg--${k.value}`} id={`cf-msg-${k.value}`}>{k.hint}</p>)}
+        </div>
         <p class="cform__hint" id="cf-message-hint" data-config-note hidden>Dołączymy też konfigurację z konfiguratora programu.</p>
         <p class="cform__err" id="cf-message-err" data-err="message"></p>
       </div>
       <div class="cform__field cform__field--wide cform__consent">
         <input id="cf-consent" name="consent" type="checkbox" value="on" required aria-describedby="cf-consent-err" />
         <label for="cf-consent">
-          Proszę o kontakt w sprawie mojego zapytania. Zasady przetwarzania danych: <a href="/polityka-prywatnosci/#jak-dziala-formularz-kontaktowy">polityka prywatności</a>.&nbsp;<span class="cform__req" aria-hidden="true">*</span>
+          Proszę o kontakt w sprawie mojej wiadomości. Zasady przetwarzania danych: <a href="/polityka-prywatnosci/#jak-dziala-formularz-kontaktowy">polityka prywatności</a>.&nbsp;<span class="cform__req" aria-hidden="true">*</span>
         </label>
         <p class="cform__err" id="cf-consent-err" data-err="consent"></p>
       </div>
@@ -82,7 +120,7 @@ const topic = Astro.url.pathname.startsWith(CYBER_HUB) || hub === CYBER_HUB ? 'c
       <p class="cform__note">Formularz wymaga włączonego JavaScriptu (zabezpieczenie przed spamem). Możesz też zadzwonić: <a href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a>.</p>
     </noscript>
     <div class="cform__actions">
-      <button type="submit" class="btn btn--signal" data-cform-submit><Icon name="arrow-right" size={18} /><span data-label>Wyślij zapytanie</span></button>
+      <button type="submit" class="btn btn--signal" data-cform-submit><Icon name="arrow-right" size={18} /><span data-label>Wyślij wiadomość</span></button>
       <p class="cform__note">Odpowiadamy w dni robocze, zwykle w ciągu jednego dnia roboczego.</p>
     </div>
     <p class="cform__formerr" data-err="form" role="alert"></p>
@@ -101,6 +139,20 @@ const topic = Astro.url.pathname.startsWith(CYBER_HUB) || hub === CYBER_HUB ? 'c
   for (const root of document.querySelectorAll<HTMLElement>('[data-cform]')) {
     const t = root.querySelector<HTMLInputElement>('[data-cform-t]');
     if (t) t.value = String(Date.now());
+    // link „…?dotyczy=reklamacja#formularz” zaznacza opcję „Czego dotyczy?” (tylko wartości z listy w formularzu)
+    const param = root.querySelector<HTMLElement>('[data-cform-kind]')?.dataset.cformKind;
+    const want = param ? new URLSearchParams(location.search).get(param) : null;
+    const radios = Array.from(root.querySelectorAll<HTMLInputElement>('input[name="kind"]'));
+    const radio = radios.find((r) => r.value === want);
+    if (radio) radio.checked = true;
+    // opis pola wiadomości dla czytnika ekranu = podpowiedź dla zaznaczonej opcji (widoczną przełącza sam CSS)
+    const message = root.querySelector<HTMLTextAreaElement>('[data-cform-message]');
+    const describe = () => {
+      const k = radios.find((r) => r.checked)?.value;
+      if (message && k) message.setAttribute('aria-describedby', `cf-msg-${k} cf-message-hint cf-message-err`);
+    };
+    describe();
+    for (const r of radios) r.addEventListener('change', describe);
     const load = () => {
       root.removeEventListener('focusin', load);
       root.removeEventListener('cform-config', load);
@@ -210,6 +262,99 @@ const topic = Astro.url.pathname.startsWith(CYBER_HUB) || hub === CYBER_HUB ? 'c
   .cform [aria-invalid='true'] {
     border-color: var(--signal);
   }
+  /* „Czego dotyczy?”: opcje jako pola do kliknięcia (min. 44 px); zaznaczenie = grubsza ramka bez zmiany wymiarów */
+  .cform__kind {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .cform__kind legend {
+    padding: 0;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  .cform__kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .cform__kind .cform__kindopt {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-family: var(--font-sans);
+    font-size: var(--fs-small);
+    line-height: 1.3;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--ink-3);
+    cursor: pointer;
+  }
+  .cform__kindopt input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--ink);
+  }
+  .cform__kindopt:has(input:checked) {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .cform__kindopt:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+  }
+  .cform__kindopt:has(input[aria-invalid='true']) {
+    border-color: var(--signal);
+  }
+  /*
+   * Podpowiedź przy szkodzie: miejsce zawsze zarezerwowane (visibility), więc pola niżej nie przeskakują.
+   * W rzędzie opcji jako ostatnia, na całą szerokość; na telefonie (opcje jedna pod drugą), gdy „Szkoda lub
+   * roszczenie” jest zaznaczona — zaraz pod nią (order niżej).
+   */
+  .cform__kindhint {
+    flex: 1 1 100%;
+    order: 1;
+    margin: -2px 0 0;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--signal);
+    visibility: hidden;
+  }
+  .cform__kindhint a {
+    color: inherit;
+  }
+  .cform:has(input[name='kind'][value='szkoda']:checked) .cform__kindhint {
+    visibility: visible;
+  }
+  /* podpowiedzi pod polem wiadomości: wszystkie w jednej komórce siatki (wysokość = najdłuższa), widać jedną */
+  .cform__kindmsgs {
+    display: grid;
+  }
+  .cform__kindmsg {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: var(--fs-small);
+    color: var(--ink-2);
+    visibility: hidden;
+  }
+  .cform:has(input[name='kind'][value='oferta']:checked) .cform__kindmsg--oferta,
+  .cform:has(input[name='kind'][value='polisa']:checked) .cform__kindmsg--polisa,
+  .cform:has(input[name='kind'][value='szkoda']:checked) .cform__kindmsg--szkoda,
+  .cform:has(input[name='kind'][value='reklamacja']:checked) .cform__kindmsg--reklamacja,
+  .cform:has(input[name='kind'][value='inne']:checked) .cform__kindmsg--inne {
+    visibility: visible;
+  }
   .cform__consent {
     flex-direction: row;
     flex-wrap: wrap;
@@ -280,6 +425,13 @@ const topic = Astro.url.pathname.startsWith(CYBER_HUB) || hub === CYBER_HUB ? 'c
   @media (max-width: 640px) {
     .cform__grid {
       grid-template-columns: 1fr;
+    }
+    .cform__kindopt {
+      flex: 1 1 100%;
+    }
+    /* zaznaczona „Szkoda” → podpowiedź zaraz pod nią (dalsze opcje za podpowiedzią); wysokość grupy bez zmian */
+    .cform__kindopt:has(input[value='szkoda']:checked) ~ .cform__kindopt {
+      order: 2;
     }
   }
 </style>

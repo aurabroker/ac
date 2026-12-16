@@ -179,7 +179,8 @@ const year = new Date().getFullYear();
   }
   .site-footer__machines {
     display: flex;
-    gap: var(--s-2);
+    flex-wrap: wrap; /* z „Ustawieniami cookies” rząd nie mieści się w 320 px */
+    gap: var(--s-1) var(--s-2);
   }
   .site-footer__machines a {
     color: var(--ink-3);

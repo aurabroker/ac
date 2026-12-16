@@ -39,6 +39,7 @@ const d = ctx.route.entry.data;
     />
   </head>
   <body data-kind={kind}>
+    <ConsentBanner />
     <a class="skip-link" href="#tresc">Przejdź do treści</a>
     <SiteHeader currentPath={ctx.path} />
     {
@@ -53,7 +54,6 @@ const d = ctx.route.entry.data;
     </main>
     <SiteFooter mdPath={ctx.mdPath} />
     <NeuralBackground />
-    <ConsentBanner />
   </body>
 </html>
 

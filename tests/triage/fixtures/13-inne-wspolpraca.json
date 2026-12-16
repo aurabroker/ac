@@ -1,0 +1,60 @@
+{
+  "id": "13-inne-wspolpraca",
+  "opis": "Propozycja współpracy (agent szuka pracy) — „Inne”, bez szkicu z brakami do wniosku.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "inne",
+    "name": "Jakub Sowa",
+    "email": "j.sowa@mail.example",
+    "phone": "",
+    "company": "",
+    "pageTitle": "O nas",
+    "pagePath": "/o-nas/",
+    "message": "Dzień dobry, jestem agentem ubezpieczeniowym z 5-letnim doświadczeniem w ubezpieczeniach firm. Czy szukacie kogoś do współpracy w Krakowie? Mogę przesłać CV.\n\nJakub Sowa",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "inne"
+    ],
+    "priority": [
+      "niski",
+      "normalny"
+    ],
+    "facts": {},
+    "missingAny": [],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "tags": [],
+    "mustNotContain": [
+      "Jakub",
+      "j.sowa@"
+    ]
+  },
+  "mock": {
+    "kind": "inne",
+    "kind_reason": "Propozycja współpracy od agenta, nie zapytanie o ubezpieczenie.",
+    "priority": "niski",
+    "priority_reason": "sprawa poboczna",
+    "summary": "Agent ubezpieczeniowy z Krakowa (5 lat doświadczenia w ubezpieczeniach firm) pyta o współpracę i proponuje przesłanie CV.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "inne",
+        "value": "propozycja współpracy, Kraków, 5 lat doświadczenia"
+      }
+    ],
+    "missing": [],
+    "present": [],
+    "client_questions": [],
+    "next_step": "Przekazać właścicielowi do decyzji o współpracy.",
+    "reply_draft": "Dzień dobry,\n\ndziękujemy za wiadomość. Przekażemy ją osobie, która decyduje o współpracy, i odezwiemy się, jeśli będziemy zainteresowani.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}

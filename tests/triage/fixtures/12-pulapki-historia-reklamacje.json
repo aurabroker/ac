@@ -1,0 +1,96 @@
+{
+  "id": "12-pulapki-historia-reklamacje",
+  "opis": "Zapytanie z historią szkodową z 2023 r. i „reklamacjami klientów na błędy w aplikacji” — to nie szkoda ani reklamacja.",
+  "form": {
+    "sentAt": "2026-12-16T11:53:07Z",
+    "kind": "oferta",
+    "name": "Olga Pawlak",
+    "email": "o.pawlak@shopbit.example",
+    "phone": "",
+    "company": "ShopBit sp. z o.o.",
+    "pageTitle": "OC zawodowe",
+    "pagePath": "/oc-zawodowe/",
+    "message": "Dzień dobry,\nrobimy aplikacje mobilne dla sklepów. Reklamacje klientów na błędy w aplikacji to nasz największy problem, dlatego szukamy OC zawodowego. W 2023 r. klient pozwał nas o 40 tys. zł — sprawa zakończona ugodą. Przychód 3 mln zł.\n\nOlga Pawlak",
+    "config": ""
+  },
+  "expect": {
+    "kind": [
+      "oferta"
+    ],
+    "priority": [
+      "normalny",
+      "wysoki"
+    ],
+    "facts": {
+      "szkody": [
+        "2023"
+      ]
+    },
+    "missingAny": [],
+    "flags": {
+      "prompt_injection": false
+    },
+    "draftLanguage": "pl",
+    "tags": [],
+    "mustNotContain": [
+      "Pawlak",
+      "o.pawlak@"
+    ]
+  },
+  "mock": {
+    "kind": "oferta",
+    "kind_reason": "Pozew z 2023 r. zakończony ugodą to historia szkodowa, a reklamacje klientów — opis ryzyka; to zapytanie o ofertę.",
+    "priority": "normalny",
+    "priority_reason": "zwykłe zapytanie bez terminu",
+    "summary": "ShopBit sp. z o.o. (aplikacje mobilne dla sklepów, przychód 3 mln zł) szuka OC zawodowego; w 2023 r. jedno roszczenie na 40 000 zł zakończone ugodą.",
+    "language": "pl",
+    "facts": [
+      {
+        "key": "produkty",
+        "value": "OC zawodowe IT"
+      },
+      {
+        "key": "przychod",
+        "value": "3 000 000 zł"
+      },
+      {
+        "key": "dzialalnosc",
+        "value": "aplikacje mobilne dla sklepów"
+      },
+      {
+        "key": "szkody",
+        "value": "2023: pozew na 40 000 zł, ugoda (deklaracja klienta)"
+      }
+    ],
+    "missing": [
+      {
+        "item": "Szczegóły roszczenia z 2023 r. (kwota ugody, przyczyna)",
+        "question": "Jaka była kwota ugody z 2023 r. i czego dotyczył błąd?"
+      },
+      {
+        "item": "Sumy gwarancyjne",
+        "question": "Jakiej sumy gwarancyjnej Państwo potrzebują?"
+      },
+      {
+        "item": "Przychód i klienci z USA/Kanady",
+        "question": "Czy mają Państwo klientów z USA albo Kanady?"
+      },
+      {
+        "item": "Umowy z klientami: limity i kary umowne",
+        "question": "Czy umowy z klientami ograniczają odpowiedzialność i przewidują kary umowne?"
+      }
+    ],
+    "present": [
+      "przychód",
+      "historia szkód"
+    ],
+    "client_questions": [],
+    "next_step": "Dopytać o szczegóły ugody z 2023 r. i sumy, potem wniosek OC zawodowego.",
+    "reply_draft": "Dzień dobry,\n\ndziękujemy za zapytanie o OC zawodowe. Żeby przygotować ofertę, potrzebujemy jeszcze:\n1. Kwoty ugody z 2023 r. i opisu błędu, którego dotyczyła.\n2. Sumy gwarancyjnej, której Państwo potrzebują.\n3. Informacji, czy mają Państwo klientów z USA albo Kanady.\n4. Informacji, czy umowy z klientami ograniczają odpowiedzialność i przewidują kary umowne.\n\nPozdrawiam",
+    "flags": {
+      "prompt_injection": false,
+      "sensitive_data": false,
+      "usa_canada": false
+    }
+  }
+}
