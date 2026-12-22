@@ -152,6 +152,16 @@ function stateOf(p, today) {
   return isPublished(p, today) ? 'opublikowany' : 'zaplanowany';
 }
 
+/**
+ * Dzień, na który sprawdzamy treść wpisu: publikacja, a po aktualizacji opublikowanego wpisu — `updated`
+ * (nie później niż dziś). Dzięki temu zaktualizowany artykuł może linkować do tekstów, które wyszły po nim,
+ * i mieć nowszy `legalStateAsOf`.
+ */
+function contentDay(p, today) {
+  if (!isPublished(p, today) || !p.updatedDay || p.updatedDay <= p.day) return p.day;
+  return p.updatedDay < today ? p.updatedDay : today;
+}
+
 /* ---------- --check ---------- */
 
 const LINK_RE = /(?<=[("'\s=]|auraconsulting\.pl)\/(?:wiedza|regulacje)\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\//g;
@@ -161,6 +171,7 @@ function check(posts, today) {
   const errors = [];
   const warnings = [];
   for (const p of posts) {
+    const asOf = contentDay(p, today);
     for (const href of new Set(p.text.match(LINK_RE) ?? [])) {
       if (href === p.path) continue;
       const q = byPath.get(href);
@@ -168,14 +179,14 @@ function check(posts, today) {
         ? `linkuje do ${href}, którego nie ma w treściach`
         : !p.draft && q.draft
           ? `linkuje do szkicu ${href}`
-          : q.day > p.day
-            ? `linkuje do ${href}, publikowanego później (${q.day} > ${p.day})`
+          : q.day > asOf
+            ? `linkuje do ${href}, publikowanego później (${q.day} > ${asOf})`
             : null;
       if (problem) (p.draft ? warnings : errors).push(`${p.file}: ${problem} — przenieś link do „related” albo zmień daty`);
     }
     if (p.legalDay) {
-      if (p.legalDay > p.day) {
-        (p.draft ? warnings : errors).push(`${p.file}: legalStateAsOf ${p.legalDay} jest późniejszy niż published ${p.day}`);
+      if (p.legalDay > asOf) {
+        (p.draft ? warnings : errors).push(`${p.file}: legalStateAsOf ${p.legalDay} jest późniejszy niż published/updated ${asOf}`);
       } else if (!p.draft && daysBetween(p.legalDay, p.day) > LEGAL_MAX_AGE) {
         warnings.push(
           `${p.file}: stan prawny na ${p.legalDay}, publikacja ${p.day} (${daysBetween(p.legalDay, p.day)} dni) — sprawdź przepisy ponownie i ustaw legalStateAsOf (oraz daty dostępu zmienionych źródeł) na dzień sprawdzenia`,
