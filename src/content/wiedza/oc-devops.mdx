@@ -1,0 +1,138 @@
+---
+title: "OC DevOps i administratora chmury na B2B"
+seoTitle: "Ubezpieczenie OC DevOps i administratora chmury na B2B"
+description: "OC dla DevOpsa i administratora chmury: skasowana baza, niedziałające kopie, rachunek za chmurę i awaria dostawcy. Co zwykle obejmuje polisa, a czego nie."
+published: 2027-01-09
+updated: 2027-01-09
+revision: "A"
+sheet: "A1-09"
+articleId: "A1-09"
+cluster: "A1"
+hub: "/oc-cyber-dla-it/"
+draft: true
+reviewEvery: 365
+summary: "DevOps pracuje na produkcji, więc jego błąd działa od razu. OC zawodowe zwykle obejmuje straty klienta po skasowaniu zasobów, błędnym wdrożeniu lub niedziałającej kopii, jeśli administracja infrastrukturą jest wpisana w polisie. Kary z umowy SLA są zwykle wyłączone. Awaria samego dostawcy chmury nie jest błędem DevOpsa, chyba że obiecał odporność na nią."
+summaryPoints:
+  - "Dostęp do produkcji podaj we wniosku. Dla ubezpieczyciela to ważna informacja o ryzyku."
+  - "Kopia zapasowa liczy się dopiero wtedy, gdy ktoś sprawdził jej odtworzenie."
+  - "Ustal na piśmie limit wydatków na chmurę i to, kto dostaje alerty."
+keywords:
+  primary: "ubezpieczenie oc devops"
+  secondary:
+    - "oc devops b2b"
+    - "oc administratora chmury"
+    - "oc administratora systemów"
+    - "ubezpieczenie sre b2b"
+coverageCaption: "Tabela zakresu: OC DevOps i administratora chmury"
+coverage:
+  - event: "Skasowanie bazy, klastra lub innych zasobów produkcyjnych przez pomyłkę"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "Jeśli administracja infrastrukturą jest w opisie działalności."
+  - event: "Wadliwe wdrożenie, które zatrzymało system klienta"
+    module: "OC zawodowe"
+    label: typical
+  - event: "Rachunek za chmurę zawyżony przez błąd w konfiguracji"
+    module: "OC zawodowe"
+    label: underwriting
+    conditions: "Trzeba wykazać błąd i nadwyżkę ponad normalne zużycie."
+  - event: "Koszty obrony, także gdy roszczenie okaże się bezzasadne"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "Zwykle w ramach sumy gwarancyjnej."
+  - event: "Klucze klienta skradzione z Twojego komputera: Twoje koszty reakcji"
+    module: "Cyber"
+    label: optional
+    conditions: "Sekcja cyber albo osobna polisa."
+  - event: "Service credits i kary umowne z SLA"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Chyba że odpowiadałbyś także bez takiego zapisu."
+  - event: "Rozległa awaria internetu, DNS, telekomunikacji lub zasilania"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Na zasadach z polisy."
+  - event: "Koszt własnej pracy przy naprawie"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Wyjątek: koszty zapobieżenia roszczeniu, jeśli przewiduje je polisa."
+faq:
+  - q: "Czy odpowiadam za awarię AWS, Azure albo Google Cloud?"
+    a: "Zwykle nie, bo nie masz na nią wpływu. Inaczej jest, gdy zobowiązałeś się zbudować system odporny na awarię jednego regionu, a kopia i serwer zapasowy stały w tym samym miejscu. Wtedy zarzut dotyczy projektu, a nie samej awarii."
+  - q: "Czy polisa obejmuje dyżury i pracę w nocy?"
+    a: "OC zawodowe zwykle nie rozróżnia godzin pracy, liczy się rodzaj usługi. Czas reakcji zapisany w umowie to inna sprawa: kara za jego przekroczenie jest zwykle wyłączona. Podaj dyżury w opisie działalności."
+  - q: "Czy OC pokryje rachunek za chmurę, jeśli zostawiłem włączone maszyny?"
+    a: "To zależy od polisy i od tego, czy klient udowodni błąd oraz nadwyżkę. Zgłoś sprawę ubezpieczycielowi od razu, a równolegle niech klient poprosi dostawcę chmury o korektę rachunku, bo zmniejsza ona szkodę. Alerty budżetowe ustawione na adres klienta pokazują, że mógł zareagować wcześniej."
+  - q: "Wdrażam zmiany przez Terraform i pull requesty. Czy to pomaga?"
+    a: "Pomaga w obronie. Historia zmian pokazuje, kto zaproponował modyfikację, kto ją zatwierdził i co dokładnie się zmieniło. Ręczna zmiana w konsoli zostawia ślad znacznie trudniejszy do odczytania."
+sources:
+  - { title: "Postmortem of database outage of January 31 (2017)", url: "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/", publisher: "GitLab", accessed: 2026-12-22, tier: T1 }
+related:
+  - "/wiedza/oc-programisty-b2b/"
+  - "/wiedza/oc-informatyka/"
+  - "/ubezpieczenie-cyber/"
+  - "/wiedza/klient-wymaga-oc-od-kontraktora/"
+  - "/wiedza/tech-eo-a-oc-zawodowe/"
+changelog:
+  - { rev: "A", date: 2026-12-22, note: "Szkic: praca na produkcji (opis awarii GitLab.com z 2017 r.), kopie zapasowe, koszty chmury, granica między błędem a awarią dostawcy." }
+---
+
+31 stycznia 2017 r. późnym wieczorem inżynier GitLaba próbował naprawić zapasową bazę danych. Skasował katalog na serwerze głównym zamiast na zapasowym. Zorientował się po sekundzie lub dwóch, ale około 300 GB danych już nie było. Potem okazało się, że zasobnik na kopie jest pusty, bo program do ich wykonywania kończył się błędem, którego nikt nie zauważył. Firma opisała to publicznie, krok po kroku.
+
+GitLab psuł i naprawiał własny system. DevOps na B2B, który popełni taki błąd u klienta, może dostać wezwanie do zapłaty. Ten arkusz wyjaśnia, co wtedy może zrobić polisa. Podstawy opisuje [OC programisty na B2B](/wiedza/oc-programisty-b2b/), a program dla firmy przewodnik [OC i cyber dla firm IT](/oc-cyber-dla-it/).
+
+Zakres konkretnej polisy zawsze wynika z jej warunków.
+
+<SectionView label="Promień rażenia" />
+## Czym ryzyko DevOpsa różni się od ryzyka programisty?
+
+Tym, że między pomyłką a szkodą nie ma testów ani odbioru. Błąd programisty zwykle przechodzi przez przegląd kodu i środowisko testowe. Polecenie wydane na produkcji działa natychmiast i często na wszystko naraz.
+
+<SpecTable
+  caption="Typowe zdarzenia przy pracy z infrastrukturą"
+  columns={["Zdarzenie", "Strata klienta", "Na co zwróci uwagę ubezpieczyciel"]}
+  rows={[
+    ["Zmiana w Terraform usuwa bazę zamiast ją zaktualizować", "Przestój i odtwarzanie danych", "Kto zatwierdził plan zmian"],
+    ["Wygasł certyfikat, którego nikt nie pilnował", "Sklep niedostępny przez kilka godzin", "Czy odnowienia były w Twoim zakresie"],
+    ["Klucz dostępowy trafił do publicznego repozytorium", "Obce maszyny na koncie klienta, możliwy wyciek", "Jak szybko klucz unieważniono"],
+    ["Kopia wykonywała się poprawnie, ale nie obejmowała nowej bazy", "Dane z kilku tygodni", "Kiedy ostatnio próbowano ją odtworzyć"]
+  ]}
+/>
+
+<SectionView label="Licznik" />
+## Kto zapłaci za rachunek z chmury?
+
+Klient dostanie fakturę od dostawcy, a potem może zażądać zwrotu od Ciebie. Wystarczy klaster do obliczeń zostawiony na święta albo pętla, która co sekundę zapisuje logi.
+
+Szkodą jest nadwyżka ponad to, co klient wydałby normalnie, więc potrzebujesz punktu odniesienia. Ustal w umowie miesięczny budżet, ustaw alerty na adres klienta i zapisz, kto decyduje o ich przekroczeniu. Przy takim zapisie spór dotyczy jednego weekendu, a nie całego roku.
+
+Jeśli rachunek urósł przez włamanie, to zdarzenie cyber po stronie klienta. O Twojej odpowiedzialności zdecyduje, którędy przestępcy weszli.
+
+<SectionView label="Styk z dostawcą" />
+## Awaria chmury czy Twój błąd?
+
+Granicę wyznacza to, co obiecałeś. Dostawcy chmury publikują raporty z większych awarii, więc przyczynę zwykle da się ustalić. Trudniej odpowiedzieć na pytanie, czy system powinien był tę awarię przetrwać.
+
+Dlatego zapisz w umowie, przed czym infrastruktura ma chronić: przed awarią jednej maszyny, jednej strefy czy całego regionu. Klient, który świadomie wybrał tańszy wariant, nie powie potem, że oczekiwał droższego. Bez tego zapisu oczekiwania ustali się dopiero w sporze.
+
+Jeśli odsprzedajesz chmurę i wystawiasz klientowi własną fakturę za hosting, stajesz się dla niego dostawcą. To inna usługa niż administracja i trzeba ją zgłosić ubezpieczycielowi.
+
+<SectionView label="Przypadek" />
+## Jak to wygląda w praktyce?
+
+To scenariusz ilustracyjny, nie opis prawdziwej szkody.
+
+<NoteBlock variant="scenario" label="Scenariusz ilustracyjny · dwa otwarte terminale">
+
+DevOps ma otwarte dwa okna: środowisko testowe i produkcję platformy z rezerwacjami. Polecenie czyszczenia bazy wpisuje w złym. Odtworzenie z nocnej kopii zajmuje sześć godzin, a rezerwacje z całego dnia przepadają. Platforma zwraca klientom pieniądze i żąda odszkodowania.
+
+**Co może zadziałać:** OC zawodowe za utracony przychód i koszty odtworzenia, razem z obroną.
+
+**Gdzie granica:** service credits, które platforma wypłaciła swoim klientom z umów SLA, mogą zostać potraktowane jak kary umowne i pominięte. Godziny DevOpsa spędzone na naprawie też zwykle nie są objęte.
+
+</NoteBlock>
+
+<SectionView label="Wniosek" />
+## O czym powiedzieć ubezpieczycielowi?
+
+O dostępie do produkcji, dyżurach, liczbie klientów i o tym, czy ich systemy obsługują płatności, zdrowie albo przemysł. Dodaj, czy odpowiadasz za kopie i czy odsprzedajesz hosting. Jeśli obsługujesz kilku klientów z jednego konta lub jednym zestawem skryptów, napisz to także: wspólny błąd może dać kilka roszczeń, a suma gwarancyjna jest zwykle jedna.

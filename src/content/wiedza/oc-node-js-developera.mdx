@@ -1,0 +1,140 @@
+---
+title: "OC developera Node.js: npm, płatności i klienci zza granicy"
+seoTitle: "Ubezpieczenie OC developera Node.js na B2B: ryzyka i zakres"
+description: "OC developera Node.js: złośliwe paczki npm, podwójne płatności z webhooków, praca full stack i klienci zagraniczni. Co sprawdzić w polisie OC i cyber."
+published: 2027-01-03
+updated: 2027-01-03
+revision: "A"
+sheet: "A1-06"
+articleId: "A1-06"
+cluster: "A1"
+hub: "/oc-cyber-dla-it/"
+draft: true
+reviewEvery: 365
+summary: "Developer Node.js potrzebuje zwykle OC zawodowego, a często także ochrony cyber. Złośliwa paczka z npm może ukraść klucze klienta z komputera developera i wtedy szkoda dotyczy dwóch polis naraz: roszczenia klienta i własnych kosztów po ataku. Przy pracy full stack wpisz w polisie wszystkie role, a przy klientach zagranicznych sprawdź terytorium."
+summaryPoints:
+  - "Atak przez npm z września 2025 r. objął ponad 500 paczek i wykradał klucze do chmury."
+  - "Powtórzony webhook płatności to jeden z typowych błędów, za które klient może żądać zwrotu pieniędzy."
+  - "Backend, frontend i serwer w jednych rękach wymagają szerszego opisu działalności."
+keywords:
+  primary: "ubezpieczenie oc developera node.js"
+  secondary:
+    - "oc node.js developer"
+    - "ubezpieczenie full stack developera"
+    - "oc programisty javascript"
+    - "node js b2b ubezpieczenie"
+coverageCaption: "Tabela zakresu: OC developera Node.js"
+coverage:
+  - event: "Błąd w kodzie, przez który klient traci sprzedaż albo zwraca pieniądze"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "Roszczenie zgłoszone w okresie ubezpieczenia, błąd po dacie retroaktywnej."
+  - event: "Roszczenie klienta, którego system zainfekowała paczka dodana przez Ciebie"
+    module: "OC zawodowe"
+    label: underwriting
+    conditions: "Zależy od tego, czy doszło do zaniedbania i jak polisa traktuje złośliwe oprogramowanie."
+  - event: "Koszty obrony, także gdy roszczenie okaże się bezzasadne"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "Zwykle w ramach sumy gwarancyjnej."
+  - event: "Reakcja na atak na Twój komputer: analiza, odtworzenie, wymiana kluczy"
+    module: "Cyber"
+    label: optional
+    conditions: "Sekcja cyber albo osobna polisa."
+  - event: "Naruszenie licencji paczki użytej w produkcie klienta"
+    module: "OC zawodowe"
+    label: optional
+    conditions: "Naruszenie patentów zwykle wyłączone."
+  - event: "Pozew wniesiony w USA lub Kanadzie"
+    module: "OC zawodowe"
+    label: underwriting
+    conditions: "Tylko gdy polisa obejmuje takie powództwa."
+  - event: "Kary umowne i zwrot wynagrodzenia za nieudany projekt"
+    module: "Wyłączenie"
+    label: excluded
+  - event: "Rozległa awaria internetu, DNS lub dostawcy energii"
+    module: "Wyłączenie"
+    label: excluded
+faq:
+  - q: "Czy istnieje osobne ubezpieczenie dla developera Node.js?"
+    a: "OC zawodowe kupuje się zwykle dla całej działalności IT, a nie dla jednej technologii. Wybierasz polisę dla branży, a w opisie działalności podajesz to, co robisz: aplikacje webowe, API, integracje, utrzymanie. Dobrze opisane usługi są ważniejsze niż nazwa języka."
+  - q: "Czy polisa obejmie kradzież kluczy klienta z mojego laptopa?"
+    a: "Roszczenie klienta może mieścić się w OC zawodowym, jeśli zarzuca Ci zaniedbanie. Twoje własne koszty, np. analiza komputera i pomoc prawna, należą zwykle do ubezpieczenia cyber. Bez tej sekcji zapłacisz za nie sam."
+  - q: "Pracuję przez zagraniczną platformę dla freelancerów. Czy to zmienia ochronę?"
+    a: "Może zmienić. Sprawdź w regulaminie, kto jest stroną umowy, jakie prawo obowiązuje i gdzie rozstrzygane są spory. Te trzy informacje podaj ubezpieczycielowi, bo od nich zależy zakres terytorialny."
+  - q: "Klient jest start-upem i nie wymaga OC. Czy warto je mieć?"
+    a: "Brak wymogu nie zmniejsza Twojej odpowiedzialności. Młoda firma częściej prowadzi cały biznes w jednej aplikacji, więc awaria uderza w nią mocniej. Jeśli nie kupujesz polisy, wynegocjuj przynajmniej górny limit odpowiedzialności w umowie."
+sources:
+  - { title: "Widespread Supply Chain Compromise Impacting npm Ecosystem (23.09.2025)", url: "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem", publisher: "CISA", accessed: 2026-12-22, tier: T1 }
+related:
+  - "/wiedza/oc-programisty-b2b/"
+  - "/wiedza/usa-kanada-w-polisie/"
+  - "/wiedza/klient-wymaga-oc-od-kontraktora/"
+  - "/wiedza/llmjacking/"
+  - "/wiedza/oc-java-developera/"
+changelog:
+  - { rev: "A", date: 2026-12-22, note: "Szkic: atak na łańcuch dostaw npm (alert CISA), webhooki płatności, praca full stack, klienci zagraniczni." }
+---
+
+Projekt w Node.js to często jedna osoba, która pisze API, dokłada front w React, konfiguruje serwer i podłącza płatności. Klientem bywa start-up z Berlina albo Austin, a w `node_modules` siedzi kilkaset cudzych paczek. Każdy z tych elementów tworzy inne ryzyko i nie wszystkie obejmuje samo OC. Podstawy polisy opisuje arkusz [OC programisty na B2B](/wiedza/oc-programisty-b2b/), a program dla zespołu przewodnik [OC i cyber dla firm IT](/oc-cyber-dla-it/).
+
+Opis jest ogólny. Ostateczny zakres wynika z polisy.
+
+<SectionView label="Łańcuch dostaw" />
+## Co się stanie, gdy złośliwa paczka npm trafi do projektu?
+
+Możesz mieć dwa problemy naraz: roszczenie klienta i własny incydent. We wrześniu 2025 r. amerykańska agencja CISA ostrzegła przed robakiem Shai-Hulud, który zainfekował ponad 500 paczek w rejestrze npm. Szukał na zarażonych komputerach tokenów GitHuba i kluczy do AWS, Google Cloud i Azure, wysyłał je przestępcom, a potem publikował kolejne zarażone paczki z konta ofiary.
+
+Jeśli takie klucze należą do klienta, atakujący może wejść do jego chmury z Twojego laptopa.
+
+<SpecTable
+  caption="Atak przez paczkę npm: kto traci i która część ochrony odpowiada"
+  columns={["Skutek", "Kto ponosi stratę", "Gdzie szukać ochrony"]}
+  rows={[
+    ["Ktoś kopiuje dane z bazy klienta", "Klient, a potem Ty, jeśli zarzuci Ci zaniedbanie", "OC zawodowe, czasem sekcja cyber"],
+    ["Rachunek za chmurę klienta rośnie przez obce maszyny", "Klient", "OC zawodowe przy Twoim błędzie, u klienta jego moduł cyberprzestępstw"],
+    ["Twój komputer wymaga analizy i ponownej instalacji", "Ty", "Cyber"],
+    ["Zarażona paczka wychodzi z Twojego konta npm", "Obce firmy, które ją pobrały", "Sekcja cyber: odpowiedzialność za przeniesienie złośliwego oprogramowania"]
+  ]}
+  note="Przypisanie zależy od warunków polis i przebiegu ataku."
+/>
+
+Przy ocenie zaniedbania liczy się to, co da się pokazać: zamrożone wersje w pliku lock, logowanie do npm odporne na phishing, klucze o krótkiej ważności i brak produkcyjnych haseł w pliku `.env` na laptopie. Dwa pierwsze zalecenia znajdziesz też w ostrzeżeniu CISA.
+
+<SectionView label="Płatności" />
+## Dlaczego webhooki płatności są ryzykowne?
+
+Bo operator płatności potrafi wysłać to samo powiadomienie kilka razy i jest to normalne zachowanie. Jeśli kod nie sprawdza, czy zdarzenie było już obsłużone, klient sklepu dostaje dwie paczki albo dwa zwroty. Błąd nie wyrzuca wyjątku, więc wychodzi na jaw dopiero przy uzgadnianiu salda.
+
+Drugi typowy przypadek wynika z budowy Node.js. Kod aplikacji działa domyślnie w jednym wątku, więc długie obliczenie w obsłudze żądania zatrzymuje wszystkich użytkowników. Na testach z jedną osobą działa, w dniu promocji cały sklep stoi.
+
+W obu sytuacjach strata klienta jest czysto finansowa: nikt nie ucierpiał i nic się nie zniszczyło. Takie straty obejmuje zwykle OC zawodowe, a zwykłe [OC działalności](/ubezpieczenia/oc-dzialalnosci/) najczęściej nie.
+
+<SectionView label="Jedna osoba, kilka ról" />
+## Co wpisać w polisie, jeśli pracujesz full stack?
+
+Wszystko, za co wystawiasz faktury. Developer, który ubezpieczył „programowanie”, a przy okazji prowadzi klientowi hosting i kopie bazy, może się dowiedzieć o luce dopiero po awarii. Opis działalności powinien objąć tworzenie aplikacji, integracje, utrzymanie, administrację serwerami oraz projektowanie interfejsów, jeśli je robisz.
+
+Odsprzedaż hostingu to osobna sprawa. Gdy klient płaci za serwer Tobie, a nie dostawcy chmury, występujesz jako dostawca usługi i odpowiadasz za jej ciągłość. Powiedz o tym ubezpieczycielowi albo przepisz konto na klienta.
+
+<SectionView label="Adres klienta" />
+## Czy polisa obejmie klienta z Niemiec albo z USA?
+
+Unia Europejska zwykle nie jest problemem. Przy USA i Kanadzie ochrona bywa wyłączona, ograniczona podlimitem albo wyraźnie droższa. Sprawdź dwie rzeczy: gdzie klient może Cię pozwać i jakie prawo wskazuje umowa. Szczegóły zebraliśmy w arkuszu [USA i Kanada w polisie](/wiedza/usa-kanada-w-polisie/).
+
+<SectionView label="Przypadek" />
+## Jak to wygląda w praktyce?
+
+To scenariusz ilustracyjny, nie opis prawdziwej szkody.
+
+<NoteBlock variant="scenario" label="Scenariusz ilustracyjny · podwójne zwroty">
+
+Freelancer dopisuje do platformy kursów online automatyczne zwroty. Przy przeciążeniu operator płatności ponawia powiadomienia, a kod za każdym razem zleca zwrot od nowa. Platforma orientuje się po trzech tygodniach. Od części kursantów pieniędzy nie udaje się odzyskać.
+
+**Co może zadziałać:** OC zawodowe za kwoty, których platforma nie odzyskała, i za koszty obrony.
+
+**Gdzie granica:** pieniądze oddane przez kursantów pomniejszają szkodę. Praca przy poprawieniu kodu obciąża freelancera, chyba że polisa pokrywa koszty zapobieżenia roszczeniu, a ubezpieczyciel zgodził się na nie wcześniej.
+
+</NoteBlock>
+
+Do wyceny przygotuj listę usług, kraje klientów, przychód z podziałem na Polskę, Unię i USA oraz informację, czy masz stały dostęp do środowisk produkcyjnych.

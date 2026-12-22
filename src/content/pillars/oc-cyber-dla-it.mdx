@@ -1,13 +1,13 @@
 ---
 title: "OC zawodowe i ubezpieczenie cyber dla firm IT"
-seoTitle: "OC dla firm IT: OC zawodowe i cyber · Aura Consulting"
+seoTitle: "OC zawodowe IT i cyber dla firm IT · Aura Consulting"
 ogTitle: "OC zawodowe i ubezpieczenie cyber dla firm IT"
-description: "OC dla firm IT: OC zawodowe (Tech E&O) i ubezpieczenie cyber dla software house'ów, SaaS i usług IT. Zakres, wyłączenia, USA i Kanada, wymogi umów."
+description: "OC zawodowe IT (Tech E&O) i ubezpieczenie cyber dla software house'ów, SaaS i dostawców usług IT: zakres, wyłączenia, USA i Kanada, wymogi z umów."
 titleAccent: "cyber"
 lead: "Dla software house'ów, firm SaaS, integratorów i dostawców usług IT. Co obejmuje OC zawodowe, a co polisa cyber, czego wymagają umowy z klientami i gdzie ochrona ma granice."
 published: 2026-11-02
-updated: 2026-11-02
-revision: "A"
+updated: 2026-12-22
+revision: "B"
 sheet: "IT-000"
 pillar: "it"
 order: 1
@@ -217,6 +217,8 @@ coverage:
     module: "Wyłączenie"
     label: excluded
 faq:
+  - q: "Czym OC zawodowe firmy IT różni się od OC programisty?"
+    a: "Rodzaj polisy jest ten sam, inna jest skala. Polisa firmy obejmuje jej odpowiedzialność za pracowników i podwykonawców oraz za wiele projektów naraz. OC programisty dotyczy jednej osoby na B2B i jej umów. Polisa firmy zwykle nie chroni samego kontraktora, więc jedna nie zastępuje drugiej. Więcej: [OC programisty na B2B](/wiedza/oc-programisty-b2b/)."
   - q: "Czym różni się OC zawodowe od OC działalności w firmie IT?"
     a: "OC działalności dotyczy głównie szkód na osobie i w mieniu, np. zalania lokalu klienta albo zniszczenia jego sprzętu. OC zawodowe obejmuje czyste straty finansowe klienta wynikające z błędu, zaniechania lub nienależytego wykonania umowy przy świadczeniu usług. W firmie IT to drugie ryzyko jest zwykle większe, dlatego jedno nie zastępuje drugiego. Więcej: [OC działalności dla firm technologicznych](/ubezpieczenia/oc-dzialalnosci/)."
   - q: "Czy OC zawodowe obejmuje kary umowne i service credits z SLA?"
@@ -271,9 +273,12 @@ changelog:
   - rev: "A"
     date: 2026-11-02
     note: "Pierwsze wydanie w nowym serwisie. Treść dawnej strony o OC i cyber uporządkowana w arkusz z etykietami zakresu, scenariuszami i mapą luk."
+  - rev: "B"
+    date: 2026-12-22
+    note: "OC zawodowe IT w tytule i opisie, odesłanie do arkusza o OC programisty, pytanie o różnicę między polisą firmy i kontraktora, uwaga o PLD po upływie terminu wdrożenia."
 ---
 
-Ten arkusz jest głównym przewodnikiem po ubezpieczeniu firm IT: software house'ów, dostawców SaaS, integratorów, firm utrzymujących infrastrukturę klientów i zespołów pracujących na kontraktach B2B. Opisuje, jak działa <Term en="Technology Errors & Omissions, Tech E&O">OC zawodowe firmy IT</Term>, co dokłada polisa cyber i gdzie obie mają granice. Jeśli Twoja firma nie zajmuje się IT, zacznij od [ubezpieczenia cyber dla firm](/ubezpieczenie-cyber/). Jeśli tworzysz modele lub agentów AI, zobacz [ubezpieczenie AI](/ubezpieczenie-ai/).
+Ten arkusz jest głównym przewodnikiem po ubezpieczeniu firm IT: software house'ów, dostawców SaaS, integratorów, firm utrzymujących infrastrukturę klientów i zespołów pracujących na kontraktach B2B. Opisuje, jak działa <Term en="Technology Errors & Omissions, Tech E&O">OC zawodowe firmy IT</Term>, co dokłada polisa cyber i gdzie obie mają granice. Pracujesz na B2B w pojedynkę? Krótszy opis dla jednej osoby jest w arkuszu [OC programisty](/wiedza/oc-programisty-b2b/). Jeśli Twoja firma nie zajmuje się IT, zacznij od [ubezpieczenia cyber dla firm](/ubezpieczenie-cyber/). Jeśli tworzysz modele lub agentów AI, zobacz [ubezpieczenie AI](/ubezpieczenie-ai/).
 
 Wszystkie opisy zakresu są warunkowe: konkretna polisa może wyglądać inaczej, a wiążące są oferta, polisa i ogólne warunki ubezpieczenia.
 
@@ -463,7 +468,7 @@ Najpierw przeczytaj, czego dokładnie wymaga klient, a dopiero potem kupuj polis
 - **terytorium i jurysdykcję:** czy obejmują kraj klienta i sąd wskazany w umowie;
 - **status klienta w polisie:** additional insured, primary & non-contributory, waiver of subrogation;
 - **okres utrzymania polisy:** przy OC w zasadzie claims made klient może wymagać ciągłości ochrony przez kilka lat po zakończeniu projektu;
-- **zaświadczenie:** w jakiej formie i kiedy przekazać potwierdzenie ubezpieczenia (certificate of insurance).
+- **certyfikat (zaświadczenie):** w jakiej formie i kiedy [potwierdzić klientowi ubezpieczenie](/wiedza/klient-wymaga-oc-od-kontraktora/#jak-potwierdzic-klientowi-ze-masz-oc) (certificate of insurance).
 
 Warto też porównać sumę gwarancyjną z ograniczeniem odpowiedzialności w umowie (limitation of liability). Jeśli umowa nie ogranicza Twojej odpowiedzialności, sama polisa nie zamknie tego ryzyka.
 
@@ -541,9 +546,9 @@ Dobra polisa ma jasne granice. Poniżej najważniejsze wyłączenia i ograniczen
   rows={frontmatter.coverage.filter((r) => r.module === "Wyłączenie").map((r) => ({ event: r.event, label: r.label, conditions: r.conditions }))}
 />
 
-<NoteBlock variant="legal" date="2026-11-02">
+<NoteBlock variant="legal" date="2026-12-22">
 
-Nowa dyrektywa (UE) 2024/2853 o odpowiedzialności za produkty wadliwe obejmuje także oprogramowanie, a państwa członkowskie mają ją wdrożyć do 9 grudnia 2026 r. Nowe zasady obejmą produkty wprowadzone do obrotu lub oddane do użytku po 8 grudnia 2026 r. (po sprostowaniu z 7 maja 2026 r.). Producenci oprogramowania i urządzeń z oprogramowaniem mogą więc odpowiadać wobec poszkodowanych jak za produkt, niezależnie od umowy. OC zawodowe jest zwykle zbudowane wokół usług, dlatego warto sprawdzić, czy program obejmuje też [OC za produkt](/ubezpieczenia/oc-produktu-i-wycofanie/).
+Nowa dyrektywa (UE) 2024/2853 o odpowiedzialności za produkty wadliwe obejmuje także oprogramowanie. Termin jej wdrożenia minął 9 grudnia 2026 r., a wobec firm działa ona przez przepisy krajowe. Nowe zasady mają objąć produkty wprowadzone do obrotu lub oddane do użytku po 8 grudnia 2026 r. (po sprostowaniu z 7 maja 2026 r.). Producenci oprogramowania i urządzeń z oprogramowaniem mogą więc odpowiadać wobec poszkodowanych jak za produkt, niezależnie od umowy. OC zawodowe jest zwykle zbudowane wokół usług, dlatego warto sprawdzić, czy program obejmuje też [OC za produkt](/ubezpieczenia/oc-produktu-i-wycofanie/).
 
 </NoteBlock>
 

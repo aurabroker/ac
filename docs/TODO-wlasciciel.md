@@ -77,6 +77,16 @@ Plik: `src/lib/site.ts`. Sąd rejestrowy i kapitał zakładowy (KSH art. 206) s�
 | czw. 19.11.2026 | PLD a software house | `src/content/wiedza/pld-a-oc-software-house.mdx` |
 | sob. 21.11.2026 | AI Act (regulacje) | `src/content/regulations/ai-act.mdx` |
 | pon. 23.11.2026 | Dyrektywa PLD (regulacje) | `src/content/regulations/pld.mdx` |
+| pon. 28.12.2026 (szkic) | OC informatyka | `src/content/wiedza/oc-informatyka.mdx` |
+| śr. 30.12.2026 (szkic) | OC pentestera i specjalisty cyberbezpieczeństwa | `src/content/wiedza/oc-pentestera.mdx` |
+| pt. 01.01.2027 (szkic) | OC developera Java | `src/content/wiedza/oc-java-developera.mdx` |
+| niedz. 03.01.2027 (szkic) | OC developera Node.js | `src/content/wiedza/oc-node-js-developera.mdx` |
+| wt. 05.01.2027 (szkic) | OC data scientista i inżyniera AI | `src/content/wiedza/oc-data-scientista-i-inzyniera-ai.mdx` |
+| czw. 07.01.2027 (szkic) | OC konsultanta IT, analityka i kierownika projektu | `src/content/wiedza/oc-konsultanta-it.mdx` |
+| sob. 09.01.2027 (szkic) | OC DevOps i administratora chmury | `src/content/wiedza/oc-devops.mdx` |
+| pon. 11.01.2027 (szkic) | OC testera oprogramowania | `src/content/wiedza/oc-testera-oprogramowania.mdx` |
+
+- Seria „OC dla ról w IT” (22.12.2026): osiem szkiców czeka na przegląd. Po publikacji całości dodaj linki do nich w tabeli ról w `oc-programisty-b2b.mdx` (dziś są tylko w „Powiązane”, bo treść nie może linkować do szkiców).
 
 - Data publikacji ma być prawdziwa. Dziś (5.11) pierwsza pozycja ma termin dziś, a wdrożenia produkcyjne są wyłączone do startu — **w dniu startu, przed zatwierdzeniem, uruchom `node scripts/publish-today.mjs --reschedule --from=<dzień startu>`** i przepisz tabelę (`--list`). Gałąź scalona z `main` po terminie nie opublikuje wpisów z wsteczną datą: CI (`--check`, pełna historia git) zatrzyma takie scalenie.
 - Podgląd gałęzi pokazuje wszystkie artykuły: przyszłe z etykietą „Zaplanowano: dd.mm.rrrr”, niezatwierdzone z „SZKIC”. Cały plan ze stanami: `node scripts/publish-today.mjs --list`.

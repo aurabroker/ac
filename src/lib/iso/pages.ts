@@ -102,6 +102,15 @@ export const MOTIF_BY_PATH: Record<string, PagePlan> = {
     labels: ['Cyber: koszty własne', 'Cyberprzestępstwa', 'Cyber: odpowiedzialność'],
     fault: 'Zużycie zgodne z umową',
   },
+  // seria OC dla ról w IT
+  '/wiedza/oc-informatyka/': { motif: 'kaseta', variant: 'przybory', fault: 'Kary umowne' },
+  '/wiedza/oc-pentestera/': { motif: 'zamek', variant: 'wkladka', fault: 'Test bez zgody' },
+  '/wiedza/oc-java-developera/': { motif: 'szafa-serwerowa', variant: 'firma', fault: 'Kary umowne' },
+  '/wiedza/oc-node-js-developera/': { motif: 'rurociag', variant: 'rozdzielacz', fault: 'Kary umowne' },
+  '/wiedza/oc-data-scientista-i-inzyniera-ai/': { motif: 'maszyna-ai', variant: 'model', fault: 'Gwarancja skuteczności' },
+  '/wiedza/oc-konsultanta-it/': { motif: 'stol', variant: 'zarzad', fault: 'Przekroczony budżet' },
+  '/wiedza/oc-devops/': { motif: 'rurociag', variant: 'kolektor', fault: 'Kary umowne z SLA' },
+  '/wiedza/oc-testera-oprogramowania/': { motif: 'kaseta', variant: 'wzorce', fault: 'Gwarancja braku wad' },
   '/wiedza/oc-programisty-b2b/': { motif: 'przekladnia', variant: 'zebnik', fault: 'Kary umowne' },
   '/wiedza/pld-a-oc-software-house/': {
     motif: 'przenosnik',

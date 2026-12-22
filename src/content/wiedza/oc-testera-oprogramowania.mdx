@@ -1,0 +1,141 @@
+---
+title: "OC testera oprogramowania: czy odpowiadasz za cudzy błąd?"
+seoTitle: "OC testera oprogramowania na B2B: czy odpowiadasz za błąd?"
+description: "OC testera oprogramowania na B2B: kiedy tester odpowiada za przeoczony błąd, dlaczego testy na produkcji są ryzykowne i co wpisać w polisie."
+published: 2027-01-11
+updated: 2027-01-11
+revision: "A"
+sheet: "A1-10"
+articleId: "A1-10"
+cluster: "A1"
+hub: "/oc-cyber-dla-it/"
+draft: true
+reviewEvery: 365
+summary: "Tester nie odpowiada za to, że w programie był błąd. Może odpowiadać za to, że nie wykonał umówionych testów, zaraportował coś, czego nie sprawdził, albo sam wywołał szkodę testem na produkcji. OC zawodowe zwykle obejmuje takie roszczenia, jeśli testowanie jest wpisane w opisie działalności. Obietnica oprogramowania bez błędów pozostaje poza polisą."
+summaryPoints:
+  - "Zakres testów i lista rzeczy pominiętych to najlepsza ochrona testera."
+  - "Test obciążeniowy na produkcji może wyrządzić większą szkodę niż przeoczony błąd."
+  - "Nie podpisuj zdań w rodzaju „system jest wolny od wad”."
+keywords:
+  primary: "oc testera oprogramowania"
+  secondary:
+    - "ubezpieczenie testera oprogramowania"
+    - "oc tester b2b"
+    - "oc qa engineer"
+coverageCaption: "Tabela zakresu: OC testera oprogramowania"
+coverage:
+  - event: "Pominięcie umówionego scenariusza testowego, przez co błąd trafił do klientów"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "Jeśli testowanie jest w opisie działalności. Trzeba wykazać związek ze stratą."
+  - event: "Test wykonany na produkcji, który zatrzymał system lub zmienił prawdziwe dane"
+    module: "OC zawodowe"
+    label: underwriting
+    conditions: "Zgłoś testy wydajnościowe i testy na produkcji."
+  - event: "Skrypt testowy, który raportował sukces mimo błędów"
+    module: "OC zawodowe"
+    label: typical
+  - event: "Koszty obrony, także gdy roszczenie okaże się bezzasadne"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "Zwykle w ramach sumy gwarancyjnej."
+  - event: "Wyciek prawdziwych danych użytych w testach"
+    module: "Cyber"
+    label: optional
+    conditions: "Roszczenie klienta bywa też objęte OC zawodowym."
+  - event: "Gwarancja, że oprogramowanie nie ma wad"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Zobowiązanie ponad odpowiedzialność z mocy prawa."
+  - event: "Testy penetracyjne wykonane bez zgłoszenia ich w polisie"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Praca spoza opisu działalności."
+faq:
+  - q: "Czy tester może zapłacić za błąd programisty?"
+    a: "Co do zasady nie za sam błąd. Klient może jednak twierdzić, że gdyby test wykonano, błąd zostałby poprawiony przed wdrożeniem. Wtedy spór dotyczy tego, co tester miał sprawdzić i czy to zrobił."
+  - q: "Czy OC jest potrzebne przy testach manualnych?"
+    a: "Ryzyko jest zwykle mniejsze niż przy automatyzacji i testach wydajnościowych, ale zależy od systemu. Ręczne testy aplikacji do dawkowania leków to inna skala niż testy strony firmowej. Często i tak rozstrzyga umowa, która wymaga polisy."
+  - q: "Czy mogę używać do testów kopii bazy produkcyjnej?"
+    a: "Tylko za zgodą klienta i po usunięciu lub zamaskowaniu danych osobowych. Środowiska testowe są zwykle słabiej chronione, a kopia z prawdziwymi nazwiskami podlega RODO tak samo jak oryginał. Poproś klienta o przygotowanie danych testowych."
+  - q: "Czy pośrednik, który mnie wynajmuje, ma polisę także na mnie?"
+    a: "Zwykle nie. Polisa pośrednika obejmuje jego odpowiedzialność wobec klienta, a po wypłacie ubezpieczyciel może dochodzić zwrotu od Ciebie. Zapytaj pośrednika o warunki, zanim uznasz, że jesteś chroniony."
+sources:
+  - { title: "Kodeks cywilny, art. 471: odpowiedzialność za nienależyte wykonanie zobowiązania", url: "https://lexlege.pb.pl/kodeks-cywilny/art-471", publisher: "LexLege", accessed: 2026-12-22, tier: T2 }
+  - { title: "Rozporządzenie (UE) 2016/679 (RODO)", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", publisher: "EUR-Lex", accessed: 2026-11-02, tier: T1 }
+related:
+  - "/wiedza/oc-programisty-b2b/"
+  - "/wiedza/klient-wymaga-oc-od-kontraktora/"
+  - "/wiedza/oc-pentestera/"
+  - "/oc-zawodowe/"
+changelog:
+  - { rev: "A", date: 2026-12-22, note: "Szkic: granica odpowiedzialności testera, testy na produkcji, dane osobowe w testach, zapisy w raporcie." }
+---
+
+Błąd napisał programista, zaakceptował go klient, a po awarii ktoś pyta: „kto to testował?”. Tester na B2B nie ma za sobą pracodawcy, więc musi umieć odpowiedzieć, co sprawdził i czego nie. Arkusz wyjaśnia, gdzie kończy się jego odpowiedzialność i co może przejąć polisa. Wspólne zasady OC zawodowego są w arkuszu [OC programisty na B2B](/wiedza/oc-programisty-b2b/), a zespoły QA znajdą więcej w przewodniku [OC i cyber dla firm IT](/oc-cyber-dla-it/).
+
+Opis jest ogólny i nie zastępuje warunków polisy.
+
+<SectionView label="Granica" />
+## Czy tester odpowiada za przeoczony błąd?
+
+Tylko wtedy, gdy przeoczenie wynika z nienależytego wykonania umowy (art. 471 Kodeksu cywilnego). Testy zmniejszają ryzyko, ale nie dowodzą, że błędów nie ma. Klient, który to wie i zaakceptował zakres, nie może oczekiwać więcej.
+
+<SpecTable
+  caption="Kiedy przeoczony błąd obciąża testera"
+  columns={["Sytuacja", "Ryzyko dla testera", "Dowód, który pomaga"]}
+  rows={[
+    ["Scenariusz nie był w planie, a klient plan zatwierdził", "Małe", "Zatwierdzony plan testów"],
+    ["Scenariusz był w planie, ale zabrakło czasu", "Średnie", "Wiadomość wysłana przed wdrożeniem, że testu nie wykonano"],
+    ["Raport mówi „wykonano”, a testu nie było", "Duże", "Trudno się bronić"],
+    ["Automat świecił na zielono, bo pomijał nieudane kroki", "Duże", "Historia zmian w skrypcie i przegląd przez drugą osobę"]
+  ]}
+/>
+
+Najtańsze zabezpieczenie to dwie linijki w raporcie: „nie testowano” i „znane ograniczenia”. Przesuwają decyzję o wdrożeniu tam, gdzie powinna być, czyli do klienta.
+
+<SectionView label="Test jako przyczyna" />
+## Kiedy szkodę wyrządza sam test?
+
+Gdy test działa na prawdziwym systemie. Wtedy nie ma sporu o to, kto powinien był coś zauważyć, bo szkodę wywołał tester. Najczęściej chodzi o:
+
+- test obciążeniowy uruchomiony w godzinach sprzedaży;
+- wiadomości testowe wysłane do prawdziwych klientów;
+- zamówienia i płatności testowe, które przeszły przez prawdziwą bramkę;
+- skasowanie rekordów, które wyglądały na dane testowe.
+
+Zapytaj ubezpieczyciela o testy wydajnościowe i o pracę na produkcji, a odpowiedź zachowaj. Testy bezpieczeństwa zgłoś oddzielnie. Próba obejścia zabezpieczeń wymaga pisemnej zgody klienta i zwykle osobnego wpisu w opisie działalności.
+
+<SectionView label="Podpis" />
+## Czego nie podpisywać w protokole odbioru?
+
+Zdań, które robią z testera gwaranta. „Potwierdzam, że system działa prawidłowo” brzmi niewinnie, a po awarii staje się głównym argumentem klienta. Napisz: „wykonano testy według planu z dnia…, wyniki w załączniku”.
+
+Polisy OC zwykle nie obejmują zobowiązań wykraczających poza to, za co odpowiadasz z mocy prawa. Jedno zbyt szerokie zdanie może więc zwiększyć odpowiedzialność i jednocześnie osłabić ochronę.
+
+<SectionView label="Przypadki" />
+## Jak to wygląda w praktyce?
+
+To scenariusze ilustracyjne, nie opisy prawdziwych szkód.
+
+<NoteBlock variant="scenario" label="Scenariusz ilustracyjny · newsletter testowy">
+
+Testerka sprawdza moduł mailingu w sieci sklepów. Baza testowa jest kopią produkcyjnej, z prawdziwymi adresami. Kupon rabatowy o absurdalnie wysokiej wartości trafia do klientów, a sieć realizuje część zamówień, żeby uniknąć sporu z kupującymi.
+
+**Co może zadziałać:** OC zawodowe testerki, za stratę na zrealizowanych kuponach i koszty obrony.
+
+**Gdzie granica:** bazę z prawdziwymi adresami przygotował klient. To zmniejsza odpowiedzialność testerki, a ubezpieczyciel to uwzględni.
+
+</NoteBlock>
+
+<NoteBlock variant="scenario" label="Scenariusz ilustracyjny · pominięta regresja">
+
+Tester ma wykonać pełną regresję przed aktualizacją aplikacji do rezerwacji wizyt. Pomija moduł przypomnień, bo „nikt go nie ruszał”. Po wdrożeniu przychodnia nie wysyła przypomnień przez dwa tygodnie i traci część wizyt.
+
+**Co może zadziałać:** OC zawodowe, bo test był umówiony, a nie został wykonany.
+
+**Gdzie granica:** przychodnia musi pokazać, ile wizyt przepadło z tego powodu, a nie z powodu zwykłych nieobecności.
+
+</NoteBlock>
+
+Do wniosku przygotuj rodzaje testów, które wykonujesz, branże klientów, informację o pracy na produkcji i przychód z ostatniego roku.

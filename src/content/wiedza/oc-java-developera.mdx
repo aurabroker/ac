@@ -1,0 +1,154 @@
+---
+title: "OC developera Java: na co uważać na kontrakcie B2B"
+seoTitle: "Ubezpieczenie OC developera Java na B2B: ryzyka i zakres"
+description: "OC developera Java na B2B: błędy w naliczaniu i nocnych zadaniach, podatne biblioteki, licencja Oracle JDK, wymogi banków z DORA i co sprawdzić w polisie."
+published: 2027-01-01
+updated: 2027-01-01
+revision: "A"
+sheet: "A1-05"
+articleId: "A1-05"
+cluster: "A1"
+hub: "/oc-cyber-dla-it/"
+draft: true
+legalStateAsOf: 2026-12-22
+reviewEvery: 365
+summary: "Developer Java potrzebuje zwykle OC zawodowego dla IT, bez osobnej polisy „na Javę”. O ryzyku decyduje system: w bankowości i ubezpieczeniach błąd w naliczaniu potrafi powielić się w tysiącach rekordów, zanim ktoś go zauważy. Przed podpisaniem kontraktu sprawdź datę retroaktywną, zapisy dla sektora finansowego i to, kto aktualizuje biblioteki po zakończeniu prac."
+summaryPoints:
+  - "Ubezpieczyciela interesuje branża klienta i rodzaj systemu bardziej niż język programowania."
+  - "Umowy z bankami przenoszą na dostawców wymagania z DORA, np. pomoc przy incydencie."
+  - "Roszczenia firm przedawniają się co do zasady po trzech latach, więc polisa jest potrzebna także po zakończeniu kontraktu."
+keywords:
+  primary: "ubezpieczenie oc developera java"
+  secondary:
+    - "oc java developer"
+    - "ubezpieczenie programisty java"
+    - "java developer b2b ubezpieczenie"
+coverageCaption: "Tabela zakresu: OC developera Java"
+coverage:
+  - event: "Błąd w logice naliczania, zaokrąglania lub księgowania, przez który klient traci pieniądze"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "Roszczenie zgłoszone w okresie ubezpieczenia, błąd po dacie retroaktywnej."
+  - event: "Zadanie wsadowe uruchomione dwa razy albo przerwane w połowie"
+    module: "OC zawodowe"
+    label: typical
+  - event: "Koszty obrony, także gdy roszczenie okaże się bezzasadne"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "Zwykle w ramach sumy gwarancyjnej."
+  - event: "Roszczenie software house'u, który zapłacił klientowi za Twój błąd"
+    module: "OC zawodowe"
+    label: typical
+    conditions: "W granicach Twojej odpowiedzialności, bez kar umownych."
+  - event: "Naruszenie cudzych praw autorskich lub warunków licencji w dostarczonym kodzie"
+    module: "OC zawodowe"
+    label: optional
+    conditions: "Naruszenie patentów zwykle wyłączone."
+  - event: "Poprawka błędu, zanim klient wystąpi z żądaniem"
+    module: "Rozszerzenie OC"
+    label: optional
+    conditions: "Za uprzednią zgodą ubezpieczyciela."
+  - event: "Kary umowne i service credits przeniesione z umowy z bankiem"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Chyba że odpowiadałbyś także bez takiego zapisu."
+  - event: "Błędy sprzed daty retroaktywnej"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Przy zmianie polisy zachowaj dotychczasową [datę retroaktywną](/slownik/#data-retroaktywna)."
+faq:
+  - q: "Czy ubezpieczyciel pyta o język programowania?"
+    a: "Zwykle pyta o rodzaj usług, branże klientów i przychód. Technologię możesz podać w opisie, ale wpisanie samej Javy bywa niepotrzebnym zawężeniem. Lepszy jest opis „tworzenie i utrzymanie oprogramowania”, z dodaną administracją lub architekturą, jeśli się nimi zajmujesz."
+  - q: "Kto odpowiada za podatność w bibliotece open source?"
+    a: "Autorzy bibliotek zwykle wyłączają odpowiedzialność w licencji, więc klient zwróci się do tego, kto bibliotekę wybrał lub miał ją aktualizować. Jeśli po odbiorze aktualizacje przejmuje klient, zapisz to w umowie albo w protokole."
+  - q: "Czy OC obejmie pracę dla banku przez software house?"
+    a: "Zwykle tak, jeśli podasz we wniosku branżę klienta końcowego. Roszczenie najczęściej przyjdzie od software house'u, z którym masz umowę. Zapytaj też, czy ubezpieczyciel nie dodaje wyłączeń dla sektora finansowego."
+  - q: "Czy lider techniczny potrzebuje szerszej polisy?"
+    a: "Potrzebuje szerszego opisu działalności. Decyzje architektoniczne, przegląd kodu i prowadzenie zespołu to doradztwo, a nie samo programowanie, więc powinny być wpisane osobno."
+sources:
+  - { title: "Kodeks cywilny, art. 118: terminy przedawnienia roszczeń", url: "https://lexlege.pb.pl/kodeks-cywilny/art-118", publisher: "LexLege", accessed: 2026-12-22, tier: T2 }
+  - { title: "DORA, art. 30: key contractual provisions (tekst przepisu)", url: "https://www.springlex.eu/en/packages/dora/dora-regulation/article-30/", publisher: "Springlex", accessed: 2026-12-22, tier: T2 }
+  - { title: "Apache Log4j Vulnerability Guidance (CVE-2021-44228)", url: "https://www.cisa.gov/news-events/news/apache-log4j-vulnerability-guidance", publisher: "CISA", accessed: 2026-12-22, tier: T1 }
+  - { title: "Java SE Universal Subscription FAQ", url: "https://www.oracle.com/pl/java/technologies/java-se-subscription-faq.html", publisher: "Oracle", accessed: 2026-12-22, tier: T1 }
+related:
+  - "/wiedza/oc-programisty-b2b/"
+  - "/wiedza/klient-wymaga-oc-od-kontraktora/"
+  - "/wiedza/tech-eo-a-oc-zawodowe/"
+  - "/ubezpieczenia/instytucje-finansowe-i-fintech/"
+  - "/wiedza/oc-node-js-developera/"
+changelog:
+  - { rev: "A", date: 2026-12-22, note: "Szkic: błędy w naliczaniu i zadaniach wsadowych, zależności (Log4Shell), licencja Oracle JDK, wymogi umowne z art. 30 DORA, przedawnienie." }
+---
+
+Developer Java na B2B kupuje zwykle to samo OC zawodowe co inni programiści. Różnica jest w systemach, przy których pracuje. Java obsługuje rozliczenia w bankach, polisy, bilingi i logistykę, czyli miejsca, gdzie błąd od razu ma wartość w złotówkach. O ogólnych zasadach polisy piszemy w arkuszu [OC programisty na B2B](/wiedza/oc-programisty-b2b/), a o programie dla całej firmy w przewodniku [OC i cyber dla firm IT](/oc-cyber-dla-it/). Tu zajmujemy się tym, co typowe dla projektów w Javie.
+
+Zakres opisujemy warunkowo. Wiążą oferta i warunki polisy.
+
+<SectionView label="Naliczanie" />
+## Jaki błąd w systemie Java kosztuje najwięcej?
+
+Najdroższy bywa mały błąd, który długo działa. Kwota liczona na typie `double` zamiast `BigDecimal` różni się o grosz. Zadanie nocne wykonuje się na pół miliona rekordów, rozbieżność rośnie przez kwartał, a wychodzi na jaw przy zamknięciu ksiąg. Klient płaci wtedy za korekty, obsługę reklamacji i pracę ludzi, którzy to odkręcają.
+
+Podobnie działają zadania wsadowe bez zabezpieczenia przed powtórzeniem. Serwer restartuje się w połowie, harmonogram uruchamia proces od nowa i część przelewów wychodzi podwójnie.
+
+Dla polisy ważny jest moment wykrycia. OC zawodowe działa zwykle w [zasadzie zgłoszenia roszczenia](/slownik/#claims-made), więc zadziała polisa obowiązująca wtedy, gdy klient wystąpi z żądaniem, a nie ta z dnia wdrożenia. Roszczenia między firmami przedawniają się co do zasady po trzech latach, licząc do końca roku kalendarzowego (art. 118 Kodeksu cywilnego). System napisany dziś może wrócić do Ciebie długo po ostatniej fakturze.
+
+<SectionView label="Zależności" />
+## Kto odpowiada za podatną bibliotekę?
+
+Ten, kto miał ją aktualizować. W grudniu 2021 r. ujawniono lukę w Log4j (CVE-2021-44228), bibliotece do logów obecnej w ogromnej liczbie aplikacji w Javie. Pozwalała przejąć system bez logowania. Wiele zespołów dowiedziało się wtedy, że nikt nie ma w umowie aktualizacji zależności po odbiorze projektu.
+
+Jeśli odpowiadasz za utrzymanie, a znana luka zostaje niezałatana, klient może potraktować to jako nienależyte wykonanie umowy. Jeśli projekt oddałeś i utrzymuje go kto inny, przyda Ci się dowód: protokół przekazania z listą wersji bibliotek i zdaniem, kto je dalej aktualizuje.
+
+<SectionView label="Licencja" />
+## Czy wybór JDK może skończyć się roszczeniem?
+
+Może, bo dystrybucje Javy mają różne licencje. OpenJDK jest dostępne na licencji GPL. Oracle od 23 stycznia 2023 r. sprzedaje subskrypcję Java SE Universal rozliczaną od liczby pracowników całej organizacji, a nie od liczby serwerów. Dla dużej firmy to poważny koszt.
+
+Gdy więc obraz kontenera zawiera Oracle JDK w wersji lub zastosowaniu, które wymaga subskrypcji, klient może zapytać, kto go wybrał. Czy polisa pomoże? Roszczenia o naruszenie licencji bywają w zakresie albo jako rozszerzenie. Opłata, którą klient i tak musiałby ponieść za legalne używanie oprogramowania, może jednak zostać uznana za jego zwykły koszt, a nie szkodę. Bezpieczniej zapisać wybór JDK w dokumentacji i dostać akceptację klienta.
+
+<SectionView label="Klient z sektora finansowego" />
+## Czego wymaga umowa z bankiem?
+
+Więcej niż umowa ze sklepem, bo banki i ubezpieczyciele stosują rozporządzenie DORA. Jego art. 30 wylicza, co musi się znaleźć w umowie na usługi ICT. Jeśli pracujesz przez software house, część tych zapisów trafi do Twojego kontraktu.
+
+<SpecTable
+  caption="Zapisy z umów z sektorem finansowym i ich skutek dla polisy"
+  columns={["Zapis", "Co oznacza dla Ciebie", "Co sprawdzić w OC"]}
+  rows={[
+    ["Pomoc przy incydencie bez dodatkowej opłaty lub za cenę ustaloną z góry", "Możesz pracować przy awarii, za którą nie odpowiadasz", "Koszt własnej pracy zwykle nie jest szkodą, którą pokrywa polisa"],
+    ["Poziomy usług z mierzalnymi celami", "Przekroczenie celu bywa powiązane z karą umowną", "Kary umowne są zwykle wyłączone"],
+    ["Miejsce przetwarzania danych i jego zmiana", "Praca z innego kraju może wymagać zgody", "Zakres terytorialny polisy"],
+    ["Warunki dalszego podwykonawstwa", "Nie zlecisz części prac koledze bez uzgodnienia", "Czy polisa obejmuje Twoją odpowiedzialność za podwykonawcę"]
+  ]}
+  note="Zestawienie wybranych elementów art. 30 DORA. O treści Twojego kontraktu decyduje umowa."
+/>
+
+Jeśli kontrakt każe Ci odpowiadać „za wszelkie szkody” bez górnej granicy, polisa pokryje najwyżej sumę gwarancyjną. Negocjuj limit odpowiedzialności, zanim zaczniesz porównywać oferty ubezpieczenia.
+
+<SectionView label="Przypadki" />
+## Jak to wygląda w praktyce?
+
+To scenariusze ilustracyjne, nie opisy prawdziwych szkód.
+
+<NoteBlock variant="scenario" label="Scenariusz ilustracyjny · odsetki">
+
+Developer przebudowuje moduł odsetek w systemie firmy pożyczkowej. Nowa wersja źle liczy lata przestępne. Firma zauważa to po dziesięciu miesiącach, gdy klienci zaczynają składać reklamacje. Zwraca nadpłaty i żąda od developera kosztów korekty.
+
+**Co może zadziałać:** OC zawodowe za koszty, które poniosła firma, razem z obroną.
+
+**Gdzie granica:** zwrot nienależnie pobranych odsetek to oddanie cudzych pieniędzy, więc ubezpieczyciel może nie uznać go za szkodę firmy.
+
+</NoteBlock>
+
+<NoteBlock variant="scenario" label="Scenariusz ilustracyjny · dziedziczony monolit">
+
+Kontraktor przejmuje utrzymanie aplikacji po poprzednim zespole. W drugim miesiącu wdraża drobną zmianę, która uruchamia stary, nieużywany kod i blokuje wysyłkę towaru na dwa dni.
+
+**Co może zadziałać:** OC zawodowe, bo szkoda wynika z wdrożenia wykonanego w okresie ochrony.
+
+**Gdzie granica:** ubezpieczyciel zapyta, ile w tym błędu poprzedników. Pomaga lista znanych problemów spisana przy przejęciu systemu.
+
+</NoteBlock>
+
+Przed zakupem polisy wyślij nam zapis o odpowiedzialności i ubezpieczeniu z umowy, branżę klienta końcowego oraz przychód z ostatniego roku. Tyle wystarczy, żeby ocenić, czego szukać.
