@@ -9,7 +9,7 @@ sheet: "A1-09"
 articleId: "A1-09"
 cluster: "A1"
 hub: "/oc-cyber-dla-it/"
-draft: true
+draft: false
 reviewEvery: 365
 summary: "DevOps pracuje na produkcji, więc jego błąd działa od razu. OC zawodowe zwykle obejmuje straty klienta po skasowaniu zasobów, błędnym wdrożeniu lub niedziałającej kopii, jeśli administracja infrastrukturą jest wpisana w polisie. Kary z umowy SLA są zwykle wyłączone. Awaria samego dostawcy chmury nie jest błędem DevOpsa, chyba że obiecał odporność na nią."
 summaryPoints:
@@ -74,7 +74,7 @@ related:
   - "/wiedza/klient-wymaga-oc-od-kontraktora/"
   - "/wiedza/tech-eo-a-oc-zawodowe/"
 changelog:
-  - { rev: "A", date: 2026-12-22, note: "Szkic: praca na produkcji (opis awarii GitLab.com z 2017 r.), kopie zapasowe, koszty chmury, granica między błędem a awarią dostawcy." }
+  - { rev: "A", date: 2026-12-22, note: "Pierwsze wydanie: praca na produkcji (opis awarii GitLab.com z 2017 r.), kopie zapasowe, koszty chmury, granica między błędem a awarią dostawcy." }
 ---
 
 31 stycznia 2017 r. późnym wieczorem inżynier GitLaba próbował naprawić zapasową bazę danych. Skasował katalog na serwerze głównym zamiast na zapasowym. Zorientował się po sekundzie lub dwóch, ale około 300 GB danych już nie było. Potem okazało się, że zasobnik na kopie jest pusty, bo program do ich wykonywania kończył się błędem, którego nikt nie zauważył. Firma opisała to publicznie, krok po kroku.
