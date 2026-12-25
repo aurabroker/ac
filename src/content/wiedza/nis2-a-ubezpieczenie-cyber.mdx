@@ -1,0 +1,229 @@
+---
+title: "NIS2 a ubezpieczenie cyber: co pokryje polisa, a czego nie"
+seoTitle: "NIS2 a ubezpieczenie cyber: co pokryje polisa"
+description: "NIS2 a ubezpieczenie cyber: kogo dotyczy ustawa o KSC, od kiedy grożą kary, za co odpowiada zarząd i które koszty incydentu może pokryć polisa."
+ogTitle: "NIS2 a ubezpieczenie cyber"
+published: 2027-01-13
+updated: 2027-01-13
+revision: "A"
+sheet: "B2-07"
+articleId: "B2-07"
+cluster: "B2"
+hub: "/ubezpieczenie-cyber/"
+draft: true
+legalStateAsOf: 2026-12-25
+reviewEvery: 90
+summary: "NIS2 nie wymaga polisy cyber, a polisa nie zastępuje wdrożenia NIS2. Ubezpieczenie zwykle finansuje skutki incydentu: informatyków śledczych, prawnika, odtworzenie systemów, przestój i roszczenia. Nie zapłaci za dostosowanie firmy do ustawy, a kary pokryje najwyżej w granicach prawa. Osobistą odpowiedzialność zarządu trzeba ubezpieczyć oddzielnie, w polisie D&O."
+summaryPoints:
+  - "W Polsce NIS2 działa przez ustawę o krajowym systemie cyberbezpieczeństwa (KSC), która w nowej wersji obowiązuje od 3 kwietnia 2026 r."
+  - "Firmy, które spełniały kryteria w tym dniu, muszą wdrożyć obowiązki do 3 kwietnia 2027 r. Większość kar można nakładać dopiero po dwóch latach od wejścia ustawy w życie."
+  - "Jeśli zarząd nie wskaże osoby odpowiedzialnej, za cyberbezpieczeństwo odpowiadają wszyscy jego członkowie."
+keywords:
+  primary: "nis2 ubezpieczenie cyber"
+  secondary:
+    - "nis2 kogo dotyczy"
+    - "nis2 od kiedy"
+    - "nis2 kary"
+    - "nis2 odpowiedzialność zarządu"
+    - "ustawa o ksc ubezpieczenie"
+coverageCaption: "Tabela zakresu: polisa cyber a skutki incydentu objętego NIS2"
+coverage:
+  - event: "Informatyka śledcza i porada prawna po incydencie"
+    module: "Reakcja na incydent"
+    label: typical
+    conditions: "Zapytaj, czy porada obejmuje też zgłoszenia do CSIRT, a nie tylko do Prezesa UODO."
+  - event: "Odtworzenie danych i systemów"
+    module: "Odtworzenie i przestój"
+    label: typical
+    conditions: "Do stanu sprzed ataku. Lepsze zabezpieczenia tylko wtedy, gdy przewiduje to polisa."
+  - event: "Utracony dochód w czasie przestoju"
+    module: "Odtworzenie i przestój"
+    label: typical
+    conditions: "Po upływie franszyzy czasowej."
+  - event: "Przestój po awarii u dostawcy chmury lub usług IT"
+    module: "Odtworzenie i przestój"
+    label: optional
+    conditions: "Dostawców innych niż chmura i hosting zwykle trzeba wskazać w polisie."
+  - event: "Roszczenia klientów i osób, których dane wyciekły"
+    module: "Odpowiedzialność"
+    label: typical
+    conditions: "Razem z kosztami obrony, w limicie sekcji."
+  - event: "Obrona w postępowaniu przed organem nadzoru"
+    module: "Odpowiedzialność"
+    label: optional
+    conditions: "Sprawdź, czy definicja organu obejmuje organ właściwy do spraw cyberbezpieczeństwa, a nie tylko UODO."
+  - event: "Kara administracyjna nałożona na firmę"
+    module: "Odpowiedzialność"
+    label: underwriting
+    conditions: "Tylko w zakresie, w jakim prawo pozwala ją ubezpieczyć. Nie planuj budżetu z takim założeniem."
+  - event: "Wdrożenie systemu bezpieczeństwa, audyt, szkolenia i nowe zabezpieczenia"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "To zwykły koszt działalności, a nie skutek incydentu."
+  - event: "Kara nałożona osobiście na członka zarządu"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Koszty obrony mogą być objęte [polisą D&O](/ubezpieczenia/oc-czlonkow-zarzadu-d-o/)."
+  - event: "Kary umowne wobec klientów"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Lukę zmniejsza negocjacja umowy."
+  - event: "Incydent znany przed zawarciem polisy"
+    module: "Wyłączenie"
+    label: excluded
+    conditions: "Ujawnij go we wniosku."
+faq:
+  - q: "Czy NIS2 wymaga ubezpieczenia cyber?"
+    a: "Nie. Ani dyrektywa, ani polska ustawa o krajowym systemie cyberbezpieczeństwa nie każą kupować polisy. Wymagają zarządzania ryzykiem, zgłaszania incydentów i nadzoru zarządu. Ubezpieczenie może się pojawić w umowie z klientem albo w decyzji zarządu, który chce mieć pieniądze na skutki incydentu."
+  - q: "Jak sprawdzić, czy moja firma podlega NIS2?"
+    a: "Najszybciej w bezpłatnej [ankiecie na Biznes.gov.pl](https://www.biznes.gov.pl/pl/portal/ou899). Pyta o branżę, wielkość firmy i wyjątki, a na końcu daje raport. Wynik jest orientacyjny, więc przy wątpliwościach poproś prawnika o ocenę."
+  - q: "Od kiedy można dostać karę za NIS2 w Polsce?"
+    a: "Większość kar można nałożyć po raz pierwszy po upływie dwóch lat od wejścia ustawy w życie, czyli po 3 kwietnia 2028 r. (art. 35 nowelizacji). Odroczenie nie obejmuje kary do 100 000 000 zł za naruszenia wywołujące najpoważniejsze zagrożenia, np. dla życia ludzi lub bezpieczeństwa państwa."
+  - q: "Czy brak wdrożenia NIS2 może odebrać mi ochronę z polisy?"
+    a: "Sam z siebie zwykle nie, ale może ją osłabić. Ubezpieczyciel pyta we wniosku o zabezpieczenia i ustala ochronę na podstawie odpowiedzi. Jeśli podasz, że coś działa, a tak nie jest, ryzykujesz obniżenie odszkodowania lub spór o ochronę. Sprawdź też, czy warunki polisy nie wymagają utrzymywania konkretnych zabezpieczeń."
+  - q: "Czy mała firma musi się przejmować NIS2?"
+    a: "Czasem tak. Ustawa obejmuje niektóre małe firmy wprost, np. dostawców usług zarządzanych w zakresie cyberbezpieczeństwa. Częściej NIS2 trafia do małej firmy przez umowę, bo duży klient musi zadbać o bezpieczeństwo swoich dostawców."
+sources:
+  - { title: "Ustawa z dnia 23 stycznia 2026 r. o zmianie ustawy o krajowym systemie cyberbezpieczeństwa oraz niektórych innych ustaw (Dz.U. 2026 poz. 252), m.in. art. 5, 8, 8c–8e, 11, 73, 73a oraz art. 35 nowelizacji", url: "https://api.sejm.gov.pl/eli/acts/DU/2026/252/text.pdf", publisher: "Dziennik Ustaw RP", accessed: 2026-12-25, tier: T1 }
+  - { title: "NIS2 w Polsce: obowiązki firm w Krajowym Systemie Cyberbezpieczeństwa", url: "https://www.biznes.gov.pl/pl/portal/005120", publisher: "Biznes.gov.pl", accessed: 2026-12-25, tier: T1 }
+  - { title: "Pre-weryfikacja zgodności z zaleceniami NIS2 (ankieta samooceny)", url: "https://www.biznes.gov.pl/pl/portal/ou899", publisher: "Biznes.gov.pl", accessed: 2026-12-25, tier: T1 }
+  - { title: "Nowelizacja ustawy o KSC: kogo obejmuje?", url: "https://www.gov.pl/web/cyfryzacja/nowelizacja-ustawy-o-krajowym-systemie-cyberbezpieczenstwa-ksc---kogo-obejmuje", publisher: "Ministerstwo Cyfryzacji", accessed: 2026-12-25, tier: T1 }
+  - { title: "Nowelizacja ustawy o KSC: obowiązki podmiotów kluczowych i ważnych", url: "https://www.gov.pl/web/cyfryzacja/nowelizacja-ustawy-o-krajowym-systemie-cyberbezpieczenstwa-ksc---obowiazki-podmiotow-kluczowych-i-waznych", publisher: "Ministerstwo Cyfryzacji", accessed: 2026-12-22, tier: T1 }
+  - { title: "Rozporządzenie (UE) 2016/679 (RODO), art. 33: zgłaszanie naruszenia ochrony danych", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", publisher: "EUR-Lex", accessed: 2026-11-02, tier: T1 }
+related:
+  - "/ubezpieczenie-cyber/"
+  - "/ubezpieczenia/oc-czlonkow-zarzadu-d-o/"
+  - "/wiedza/ransomware-2-0/"
+  - "/oc-cyber-dla-it/"
+  - "/wiedza/klient-wymaga-oc-od-kontraktora/"
+changelog:
+  - { rev: "A", date: 2026-12-25, note: "Szkic: kogo dotyczy ustawa o KSC, terminy i odroczenie kar (art. 35), zgłaszanie incydentu a polisa, odpowiedzialność kierownika (art. 8c, 73a), wniosek ubezpieczeniowy, dostawcy." }
+---
+
+Polisa cyber nie wykona za firmę obowiązków z NIS2. Może natomiast zapłacić za skutki tego, przed czym NIS2 ma chronić: incydentu, przestoju i roszczeń. Ten arkusz pokazuje, gdzie te dwie rzeczy się spotykają, a gdzie zostaje luka. Samą polisę opisujemy w przewodniku [ubezpieczenie cyber dla firm](/ubezpieczenie-cyber/).
+
+NIS2 to dyrektywa, więc polskie firmy stosują ustawę o krajowym systemie cyberbezpieczeństwa (KSC). Gdy piszemy o obowiązkach i karach, chodzi o tę ustawę. Tekst nie zastępuje porady prawnej, a zakres ochrony zawsze wynika z warunków polisy.
+
+<SectionView label="Kwalifikacja" />
+## Kogo dotyczy NIS2 i od kiedy?
+
+Ustawa dotyczy głównie firm średnich i dużych z wymienionych w niej branż. Są tam energetyka, transport, ochrona zdrowia, woda i infrastruktura cyfrowa, ale też produkcja żywności, chemia, odpady, maszyny i elektronika. Ministerstwo Cyfryzacji szacuje, że przepisy mogą objąć około 38 tysięcy podmiotów.
+
+<SpecTable
+  caption="Podmiot kluczowy czy ważny: najczęstsze przypadki"
+  columns={["Status", "Kto", "Najwyższa kara dla firmy"]}
+  rows={[
+    ["Podmiot kluczowy", "Duża firma z załącznika nr 1, np. z energetyki, transportu lub ochrony zdrowia", "10 000 000 EUR albo 2% przychodów, zależnie od tego, co jest wyższe"],
+    ["Podmiot ważny", "Średnia firma z załącznika nr 1 oraz średnia lub duża z załącznika nr 2, np. producent żywności lub maszyn", "7 000 000 EUR lub 1,4% przychodów"]
+  ]}
+  note="Zestawienie uproszczone. Średnia firma ma co do zasady od 50 pracowników albo obrót i sumę bilansową powyżej 10 mln EUR. Są wyjątki, m.in. dla telekomunikacji, usług zarządzanych w zakresie cyberbezpieczeństwa i podmiotów publicznych."
+/>
+
+Terminy zależą od dnia, w którym firma spełniła kryteria. Jeśli spełniała je 3 kwietnia 2026 r., gdy przepisy weszły w życie, obowiązuje ją taki kalendarz:
+
+<SpecTable
+  caption="Terminy dla firm objętych ustawą od 3 kwietnia 2026 r."
+  columns={["Data", "Co się dzieje"]}
+  rows={[
+    ["3 października 2026 r.", "Minął termin wpisu do Wykazu KSC. Kto go przeoczył, powinien złożyć wniosek jak najszybciej"],
+    ["3 kwietnia 2027 r.", "Koniec czasu na wdrożenie: system zarządzania bezpieczeństwem informacji, procedury, zgłaszanie incydentów w systemie S46"],
+    ["3 kwietnia 2028 r.", "Termin pierwszego audytu dla podmiotów kluczowych, które nie były wcześniej operatorami usług kluczowych. Dopiero po tym dniu można nakładać większość kar"]
+  ]}
+/>
+
+Odroczenie kar wynika z art. 35 nowelizacji i łatwo je przeoczyć. Nie oznacza jednak, że do 2028 r. nic nie grozi. Klient może dochodzić odszkodowania za przestój od pierwszego dnia, a umowa z dużym odbiorcą może zawierać własne kary.
+
+<SectionView label="Zegar incydentu" />
+## Co zrobi polisa, gdy trzeba zgłosić incydent?
+
+Zwykle opłaci ludzi, którzy ustalą, co się stało. Ustawa daje na pierwsze zgłoszenie dobę, a w tym czasie firma jeszcze nie wie, czy ktoś wykradł dane i od kiedy był w sieci.
+
+<SpecTable
+  caption="Obowiązki po poważnym incydencie i rola polisy cyber"
+  columns={["Czas od wykrycia", "Obowiązek", "Co zwykle daje polisa"]}
+  rows={[
+    ["Od razu", "Telefon na linię wskazaną w polisie", "Koordynatora i zespół reagowania. Koszty poniesione bez zgody ubezpieczyciela mogą nie zostać zwrócone"],
+    ["Do 24 godzin", "Wczesne ostrzeżenie do właściwego CSIRT sektorowego", "Wstępne ustalenia informatyków śledczych"],
+    ["Do 72 godzin", "Zgłoszenie incydentu poważnego do CSIRT. Przy naruszeniu danych osobowych także do Prezesa UODO, liczone od stwierdzenia naruszenia", "Prawnika, który oceni, komu i co trzeba zgłosić"],
+    ["Po opanowaniu sytuacji", "Sprawozdanie końcowe. Jeśli obsługa incydentu się przedłuża, najpóźniej w ciągu miesiąca od jej zakończenia", "Raport z analizy, który przyda się w sprawozdaniu i w rozliczeniu szkody"]
+  ]}
+  note="CSIRT to zespół reagowania na incydenty. Terminy z art. 11 i 12b ustawy o KSC oraz art. 33 RODO, w uproszczeniu."
+/>
+
+Numer linii alarmowej z polisy wpisz do procedury NIS2 obok kontaktu do CSIRT. W nocy z piątku na sobotę nikt nie będzie szukał warunków ubezpieczenia.
+
+<SectionView label="Granica ochrony" />
+## Czy ubezpieczenie cyber zapłaci karę z NIS2?
+
+Nie zakładaj tego. Polisy obejmują kary administracyjne najwyżej w takim zakresie, w jakim prawo pozwala je ubezpieczyć, a ta granica bywa sporna. Bardziej realna jest pomoc przy samym postępowaniu: prawnik, wyjaśnienia dla organu, dokumenty.
+
+Sprawdź, jak polisa opisuje organ nadzoru. Jeśli wymienia tylko organ ochrony danych, postępowanie z ustawy o KSC może się nie zmieścić, bo prowadzi je kto inny, np. właściwy minister albo KNF. Poproś ubezpieczyciela o wyjaśnienie na piśmie.
+
+Polisa nie sfinansuje też dostosowania do przepisów. Audyt, szkolenia i nowe zabezpieczenia to koszt prowadzenia firmy. Po ataku ubezpieczyciel zwykle przywraca systemy do poprzedniego stanu, a ulepszenia pokrywa tylko wtedy, gdy zapisano to w warunkach.
+
+<SectionView label="Zarząd" />
+## Za co odpowiada zarząd?
+
+Za wykonanie obowiązków przez firmę, i to osobiście. Ustawa mówi o „kierowniku podmiotu”. Trzy zapisy mają dla zarządu największe skutki:
+
+- **Brak wskazanej osoby.** Jeśli firmą kieruje organ wieloosobowy i nie wskazano, kto odpowiada za cyberbezpieczeństwo, odpowiadają wszyscy jego członkowie (art. 8c ust. 2).
+- **Delegowanie.** Powierzenie zadań dyrektorowi IT nie zwalnia kierownika z odpowiedzialności (art. 8c ust. 3).
+- **Kara osobista.** Może wynieść do 300% wynagrodzenia, a w podmiotach publicznych do 100% (art. 73a). Ją też można nałożyć dopiero po dwóch latach od wejścia ustawy w życie.
+
+Raz w roku kierownik musi też przejść szkolenie i mieć na to dokument (art. 8e).
+
+Polisa cyber chroni przede wszystkim firmę. Roszczenia wobec członków zarządu bywają w niej objęte tylko w wąskim zakresie, dlatego służy do tego [polisa D&O](/ubezpieczenia/oc-czlonkow-zarzadu-d-o/). Kary osobistej i ona zwykle nie zapłaci, może natomiast pokryć koszty obrony. Pierwszy krok nic nie kosztuje: uchwała, która wskazuje osobę odpowiedzialną i jej budżet.
+
+<SectionView label="Wniosek" />
+## Jak wdrożenie NIS2 pomaga kupić polisę?
+
+Ubezpieczyciel pyta o wiele rzeczy, które i tak musisz wdrożyć. Dokumenty przygotowane do ustawy skracają wypełnianie wniosku.
+
+<SpecTable
+  caption="Wymóg ustawy o KSC, pytanie ubezpieczyciela i wspólny dowód"
+  columns={["Wymóg (art. 8 ustawy)", "Pytanie we wniosku", "Dowód dla obu"]}
+  rows={[
+    ["Kontrola dostępu, uwierzytelnianie wieloskładnikowe (MFA) w stosownych przypadkach", "Czy poczta, dostęp zdalny i konta administratorów mają MFA?", "Lista systemów z datą włączenia MFA"],
+    ["Testowane plany ciągłości i odtworzenia", "Czy kopie są oddzielone od sieci i czy sprawdzasz ich odtwarzanie?", "Protokół z ostatniej próby"],
+    ["Stałe monitorowanie systemów", "Kto reaguje na alerty w nocy i w weekend?", "Umowa z dostawcą monitoringu lub grafik dyżurów"],
+    ["Szkolenia personelu", "Czy pracownicy ćwiczą rozpoznawanie phishingu?", "Lista obecności i wyniki testów"],
+    ["Bezpieczeństwo łańcucha dostaw", "Od jakich dostawców zależy Twoja praca?", "Rejestr dostawców z oceną ryzyka"]
+  ]}
+  note="Pytania są przykładowe i zależą od ubezpieczyciela."
+/>
+
+Pilnuj zgodności obu dokumentów. Jeśli we wniosku zaznaczysz, że MFA działa wszędzie, a analiza ryzyka z tego samego miesiąca wymienia system bez MFA, po szkodzie ktoś te papiery porówna. Lepiej wpisać wyjątek i datę jego usunięcia.
+
+<SectionView label="Łańcuch dostaw" />
+## NIS2 nie obejmuje Twojej firmy, ale obejmuje klienta?
+
+Wtedy ustawa przyjdzie do Ciebie w umowie. Podmioty kluczowe i ważne muszą zadbać o bezpieczeństwo dostaw i usług ICT, od których zależy ich działanie (art. 8 ust. 1). Mały software house, serwisant albo firma hostingowa dostaną więc ankietę bezpieczeństwa i nowe zapisy: prawo do audytu, zgłoszenie incydentu w kilka godzin, czasem wymóg OC zawodowego i polisy cyber.
+
+Zanim podpiszesz, sprawdź trzy rzeczy: czy dasz radę dotrzymać terminu zgłoszenia, czy umowa ogranicza Twoją odpowiedzialność i jakiej polisy naprawdę wymaga klient. Kary umowne są zwykle poza ochroną. O zapisach ubezpieczeniowych piszemy w arkuszu [klient wymaga OC](/wiedza/klient-wymaga-oc-od-kontraktora/), a o polisach dla dostawców w przewodniku [OC i cyber dla firm IT](/oc-cyber-dla-it/).
+
+<SectionView label="Przypadki" />
+## Jak to wygląda w praktyce?
+
+To scenariusze ilustracyjne, nie opisy prawdziwych szkód.
+
+<NoteBlock variant="scenario" label="Scenariusz ilustracyjny · producent żywności">
+
+Zakład przetwórczy zatrudnia 120 osób i jest podmiotem ważnym. W sobotę ransomware blokuje system produkcji i etykietowania. Firma wysyła wczesne ostrzeżenie do CSIRT, a linia rusza po pięciu dniach. Sieć handlowa nalicza karę za brak dostaw.
+
+**Co może zadziałać:** polisa cyber: informatycy śledczy, prawnik, odtworzenie systemów i utracony dochód po upływie franszyzy czasowej.
+
+**Gdzie granica:** kara umowna dla sieci handlowej zwykle nie jest objęta. Nowe zabezpieczenia, które zaleci raport po ataku, zakład kupi sam.
+
+</NoteBlock>
+
+<NoteBlock variant="scenario" label="Scenariusz ilustracyjny · dostawca przychodni">
+
+Trzyosobowa firma utrzymuje system rejestracji dla sieci przychodni. Sama nie podlega ustawie, sieć przychodni tak. Przez przejęte konto serwisowe ktoś kopiuje dane pacjentów. Umowa każe zgłosić incydent w ciągu sześciu godzin, a firma robi to po dwóch dniach.
+
+**Co może zadziałać:** OC zawodowe za roszczenie sieci przychodni i polisa cyber za własne koszty firmy po ataku.
+
+**Gdzie granica:** kara umowna za spóźnione zgłoszenie. Spóźnienie utrudni też obronę, bo sieć przychodni sama nie zdążyła w swoich terminach.
+
+</NoteBlock>
+
+Do rozmowy o polisie przygotuj status firmy z ustawy (podmiot kluczowy, ważny albo żaden), wynik ostatniej analizy ryzyka, listę dostawców IT i zapisy o cyberbezpieczeństwie z umów z największymi klientami. Sprawdzimy, które wymagania pokryje polisa cyber, gdzie potrzebne jest D&O, a co musi zostać po stronie firmy.

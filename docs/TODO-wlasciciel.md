@@ -85,6 +85,7 @@ Plik: `src/lib/site.ts`. Sąd rejestrowy i kapitał zakładowy (KSH art. 206) s�
 | czw. 07.01.2027 | OC konsultanta IT, analityka i kierownika projektu | `src/content/wiedza/oc-konsultanta-it.mdx` |
 | sob. 09.01.2027 | OC DevOps i administratora chmury | `src/content/wiedza/oc-devops.mdx` |
 | pon. 11.01.2027 | OC testera oprogramowania | `src/content/wiedza/oc-testera-oprogramowania.mdx` |
+| śr. 13.01.2027 (szkic) | NIS2 a ubezpieczenie cyber | `src/content/wiedza/nis2-a-ubezpieczenie-cyber.mdx` |
 
 - Seria „OC dla ról w IT”: właściciel zatwierdził wszystkie osiem tekstów 22.12.2026 (publikacja co 2 dni, 28.12–11.01). Po publikacji całości dodaj linki do nich w tabeli ról w `oc-programisty-b2b.mdx` (dziś są tylko w „Powiązane”, bo treść nie może linkować do tekstów, które jeszcze nie wyszły).
 
