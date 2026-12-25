@@ -112,6 +112,7 @@ export const MOTIF_BY_PATH: Record<string, PagePlan> = {
   '/wiedza/oc-devops/': { motif: 'rurociag', variant: 'kolektor', fault: 'Kary umowne z SLA' },
   '/wiedza/oc-testera-oprogramowania/': { motif: 'kaseta', variant: 'wzorce', fault: 'Gwarancja braku wad' },
   '/wiedza/oc-programisty-b2b/': { motif: 'przekladnia', variant: 'zebnik', fault: 'Kary umowne' },
+  '/wiedza/nis2-a-ubezpieczenie-cyber/': { motif: 'manometr', variant: 'regulacja', plate: 'KSC', fault: 'Koszty wdrożenia' },
   '/wiedza/pld-a-oc-software-house/': {
     motif: 'przenosnik',
     variant: 'naped',
